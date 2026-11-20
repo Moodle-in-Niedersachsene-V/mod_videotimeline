@@ -1,0 +1,104 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_videoplaylist/view
+
+    Player and timeline of a video playlist. The JavaScript (mod_videoplaylist/playlist) loads the
+    clips into the player region; the configuration is in data-config.
+
+    Context variables required for this template:
+    * uniqid - Id of the root element
+    * config - Configuration of the player as JSON
+    * hasclips - Whether there are clips
+    * clips - Clips: id, number, title (from format_string), durationtext, weight, percent, stop
+    * clipcount - Number of clips
+    * tracking - Whether the watched share is recorded
+    * canmanage, editurl - Link to the timeline editor
+    * canviewreports, reporturl - Link to the report
+
+    Example context (json):
+    {
+        "uniqid": "videoplaylist1",
+        "config": "{}",
+        "hasclips": true,
+        "clipcount": 2,
+        "tracking": true,
+        "clips": [
+            {"id": 1, "number": 1, "index": 0, "title": "Introduction", "durationtext": "2 mins", "weight": 120,
+             "percent": 100, "stop": false},
+            {"id": 2, "number": 2, "index": 1, "title": "Experiment", "durationtext": "5 mins", "weight": 300,
+             "percent": 20, "stop": true}
+        ],
+        "canmanage": true,
+        "editurl": "#",
+        "canviewreports": true,
+        "reporturl": "#"
+    }
+}}
+<div id="{{uniqid}}" class="mod-videoplaylist" data-config="{{config}}">
+    {{#canmanage}}
+        <div class="mod-videoplaylist-teacher d-flex flex-wrap gap-2 mb-3">
+            <a class="btn btn-secondary" href="{{editurl}}">{{#str}} editclips, mod_videoplaylist {{/str}}</a>
+            {{#canviewreports}}
+                <a class="btn btn-secondary" href="{{reporturl}}">{{#str}} report, mod_videoplaylist {{/str}}</a>
+            {{/canviewreports}}
+        </div>
+    {{/canmanage}}
+    {{^canmanage}}
+        {{#canviewreports}}
+            <div class="mod-videoplaylist-teacher mb-3">
+                <a class="btn btn-secondary" href="{{reporturl}}">{{#str}} report, mod_videoplaylist {{/str}}</a>
+            </div>
+        {{/canviewreports}}
+    {{/canmanage}}
+
+    {{^hasclips}}
+        <div class="alert alert-info">{{#str}} noclips, mod_videoplaylist {{/str}}</div>
+    {{/hasclips}}
+
+    {{#hasclips}}
+        <h3 class="h5 mod-videoplaylist-cliptitle" data-region="cliptitle" aria-live="polite"></h3>
+        <div class="mod-videoplaylist-stage">
+            <div class="mod-videoplaylist-player" data-region="player"></div>
+            <div class="mod-videoplaylist-pause" data-region="pause" role="region"
+                aria-label="{{#str}} pauselabel, mod_videoplaylist {{/str}}" hidden>
+                <div class="mod-videoplaylist-pausetext" data-region="pausetext"></div>
+                <div class="mod-videoplaylist-pauseactions" data-region="pauseactions" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <ol class="mod-videoplaylist-timeline list-unstyled" aria-label="{{#str}} timeline, mod_videoplaylist {{/str}}">
+            {{#clips}}
+                <li class="mod-videoplaylist-timelineitem" style="flex-grow: {{weight}};">
+                    <button type="button" class="mod-videoplaylist-clip" data-action="playclip" data-index="{{index}}">
+                        <span class="mod-videoplaylist-clipnumber">{{number}}</span>
+                        <span class="mod-videoplaylist-cliplabel">{{{title}}}</span>
+                        {{#durationtext}}<span class="mod-videoplaylist-clipduration">{{durationtext}}</span>{{/durationtext}}
+                        {{#stop}}
+                            <span class="mod-videoplaylist-stopmarker">{{#pix}} t/pause, core, {{#str}} stopafter, mod_videoplaylist {{/str}} {{/pix}}</span>
+                        {{/stop}}
+                        <span class="mod-videoplaylist-clipprogress" aria-hidden="true">
+                            <span class="mod-videoplaylist-clipbar" data-region="clipbar" data-clipid="{{id}}" style="width: {{percent}}%;"></span>
+                        </span>
+                        {{#tracking}}<span class="visually-hidden">{{#str}} watchedpercent, mod_videoplaylist, {{percent}} {{/str}}</span>{{/tracking}}
+                    </button>
+                </li>
+            {{/clips}}
+        </ol>
+        {{#tracking}}<p class="mod-videoplaylist-summary text-muted" data-region="summary"></p>{{/tracking}}
+    {{/hasclips}}
+</div>

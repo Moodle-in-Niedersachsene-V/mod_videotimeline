@@ -1,0 +1,82 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_videoplaylist/report
+
+    Watched share of every clip per learner.
+
+    Context variables required for this template:
+    * threshold - Share that counts as watched
+    * hasclips, clips - Clips: number, title (from format_string)
+    * hasrows, rows - Learners: fullname, cells (percent, watched, started), done, total, complete
+
+    Example context (json):
+    {
+        "threshold": 90,
+        "hasclips": true,
+        "clips": [{"number": 1, "title": "Introduction"}, {"number": 2, "title": "Experiment"}],
+        "hasrows": true,
+        "rows": [
+            {"fullname": "Anna Beispiel", "done": 1, "total": 2, "complete": false,
+             "cells": [{"percent": 100, "watched": true, "started": false}, {"percent": 40, "watched": false, "started": true}]}
+        ]
+    }
+}}
+<div class="mod-videoplaylist-report">
+    <p class="text-muted">{{#str}} reportintro, mod_videoplaylist, {{threshold}} {{/str}}</p>
+    {{^hasclips}}
+        <div class="alert alert-info">{{#str}} noclipsyet, mod_videoplaylist {{/str}}</div>
+    {{/hasclips}}
+    {{#hasclips}}
+        {{^hasrows}}
+            <div class="alert alert-info">{{#str}} nolearners, mod_videoplaylist {{/str}}</div>
+        {{/hasrows}}
+        {{#hasrows}}
+            <div class="table-responsive">
+                <table class="table table-sm table-striped generaltable">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}} fullnameuser, core {{/str}}</th>
+                            {{#clips}}
+                                <th scope="col" class="text-center">{{number}}. {{{title}}}</th>
+                            {{/clips}}
+                            <th scope="col" class="text-center">{{#str}} clipswatched, mod_videoplaylist {{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                            <tr>
+                                <th scope="row">{{fullname}}</th>
+                                {{#cells}}
+                                    <td class="text-center">
+                                        {{#watched}}<span class="badge bg-success">{{percent}} %</span>{{/watched}}
+                                        {{#started}}<span class="badge bg-warning text-dark">{{percent}} %</span>{{/started}}
+                                        {{^watched}}{{^started}}<span class="text-muted">0 %</span>{{/started}}{{/watched}}
+                                    </td>
+                                {{/cells}}
+                                <td class="text-center">
+                                    {{#complete}}<span class="badge bg-success">{{done}} / {{total}}</span>{{/complete}}
+                                    {{^complete}}{{done}} / {{total}}{{/complete}}
+                                </td>
+                            </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+            </div>
+        {{/hasrows}}
+    {{/hasclips}}
+</div>

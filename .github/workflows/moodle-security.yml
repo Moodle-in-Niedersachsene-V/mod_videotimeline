@@ -1,0 +1,37 @@
+##############################################################################
+# GitHub Actions Workflow fuer die Sicherheitspruefung von Moodle-Plugins
+# Moodle in Niedersachsen e. V.
+#
+# Plugin: mod_videoplaylist
+# Ablage: .github/workflows/moodle-security.yml
+#
+# Fuehrt Semgrep mit dem Moodle-spezifischen Regelsatz aus.
+##############################################################################
+
+name: Moodle Security Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Plugin-Quellcode auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Semgrep installieren
+        run: pip install semgrep
+
+      - name: Sicherheitspruefung ausfuehren
+        run: semgrep --config .github/semgrep/moodle-security.yml . --error --verbose
