@@ -2,7 +2,7 @@
 # GitHub Actions Workflow fuer Moodle-Plugin-Pruefung
 # Moodle in Niedersachsen e. V.
 #
-# Plugin: mod_videoplaylist
+# Plugin: mod_videotimeline
 # Ablage: .github/workflows/moodle-ci.yml
 #
 # Angepasst: PHPUnit-Tests vorhanden, aber wie bei mod_videolearn ohne phpunit- und behat-Schritt.
@@ -128,5 +128,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: amd-build-${{ matrix.php }}
-          path: moodle/public/mod/videoplaylist/amd/build/
+          path: moodle/public/mod/videotimeline/amd/build/
           if-no-files-found: warn

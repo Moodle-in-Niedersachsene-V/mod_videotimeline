@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\event;
+namespace mod_videotimeline\event;
 
 /**
- * A user viewed the list of video playlists of a course.
+ * A user viewed the list of video timelines of a course.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

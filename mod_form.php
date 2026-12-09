@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Settings form of a video playlist.
+ * Settings form of a video timeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,13 +27,13 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/moodleform_mod.php');
 
 /**
- * Settings form of a video playlist. The clips are added on the timeline page after saving.
+ * Settings form of a video timeline. The clips are added on the timeline page after saving.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class mod_videoplaylist_mod_form extends moodleform_mod {
+class mod_videotimeline_mod_form extends moodleform_mod {
     /** @var int Default share of every clip that must be watched. */
     private const DEFAULT_PERCENT = 90;
 
@@ -50,8 +50,8 @@ class mod_videoplaylist_mod_form extends moodleform_mod {
         $mform->addRule('name', get_string('maximumchars', '', 255), 'maxlength', 255, 'client');
         $this->standard_intro_elements();
 
-        $mform->addElement('static', 'clipsinfo', '', get_string('clipsinfo', 'mod_videoplaylist'));
-        $mform->addHelpButton('clipsinfo', 'clipsinfo', 'mod_videoplaylist');
+        $mform->addElement('static', 'clipsinfo', '', get_string('clipsinfo', 'mod_videotimeline'));
+        $mform->addHelpButton('clipsinfo', 'clipsinfo', 'mod_videotimeline');
 
         $this->standard_coursemodule_elements();
         $this->add_action_buttons();
@@ -70,13 +70,13 @@ class mod_videoplaylist_mod_form extends moodleform_mod {
         $value = 'completionwatchedpercent' . $suffix;
         $group = 'completionwatchedgroup' . $suffix;
         $mform->addGroup([
-            $mform->createElement('advcheckbox', $enabled, '', get_string('completionwatched', 'mod_videoplaylist')),
-            $mform->createElement('text', $value, get_string('completionwatchedpercent', 'mod_videoplaylist'), ['size' => 3]),
+            $mform->createElement('advcheckbox', $enabled, '', get_string('completionwatched', 'mod_videotimeline')),
+            $mform->createElement('text', $value, get_string('completionwatchedpercent', 'mod_videotimeline'), ['size' => 3]),
         ], $group, '', ' ', false);
         $mform->setType($value, PARAM_INT);
         $mform->setDefault($value, self::DEFAULT_PERCENT);
         $mform->hideIf($value, $enabled, 'notchecked');
-        $mform->addHelpButton($group, 'completionwatched', 'mod_videoplaylist');
+        $mform->addHelpButton($group, 'completionwatched', 'mod_videotimeline');
 
         return [$group];
     }
@@ -125,7 +125,7 @@ class mod_videoplaylist_mod_form extends moodleform_mod {
         if (!empty($data['completionwatchedenabled' . $suffix])) {
             $percent = (int) ($data['completionwatchedpercent' . $suffix] ?? 0);
             if ($percent < 1 || $percent > 100) {
-                $errors['completionwatchedgroup' . $suffix] = get_string('errorinvalidpercent', 'mod_videoplaylist');
+                $errors['completionwatchedgroup' . $suffix] = get_string('errorinvalidpercent', 'mod_videotimeline');
             }
         }
         return $errors;

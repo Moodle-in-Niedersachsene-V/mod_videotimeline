@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\privacy;
+namespace mod_videotimeline\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -26,9 +26,9 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 
 /**
- * Privacy provider of mod_videoplaylist: the watched parts of each clip per user.
+ * Privacy provider of mod_videotimeline: the watched parts of each clip per user.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -43,7 +43,7 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('videoplaylist_progress', [
+        $collection->add_database_table('videotimeline_progress', [
             'userid' => 'privacy:metadata:progress:userid',
             'itemid' => 'privacy:metadata:progress:itemid',
             'watchmap' => 'privacy:metadata:progress:watchmap',
@@ -71,12 +71,12 @@ class provider implements
                   FROM {context} ctx
                   JOIN {course_modules} cm ON cm.id = ctx.instanceid AND ctx.contextlevel = :contextlevel
                   JOIN {modules} m ON m.id = cm.module AND m.name = :modname
-                  JOIN {videoplaylist_progress} p ON p.videoplaylistid = cm.instance
+                  JOIN {videotimeline_progress} p ON p.videotimelineid = cm.instance
                  WHERE p.userid = :userid";
         $contextlist = new contextlist();
         $contextlist->add_from_sql($sql, [
             'contextlevel' => CONTEXT_MODULE,
-            'modname' => 'videoplaylist',
+            'modname' => 'videotimeline',
             'userid' => $userid,
         ]);
         return $contextlist;
@@ -95,9 +95,9 @@ class provider implements
         $sql = "SELECT p.userid
                   FROM {course_modules} cm
                   JOIN {modules} m ON m.id = cm.module AND m.name = :modname
-                  JOIN {videoplaylist_progress} p ON p.videoplaylistid = cm.instance
+                  JOIN {videotimeline_progress} p ON p.videotimelineid = cm.instance
                  WHERE cm.id = :cmid";
-        $userlist->add_from_sql('userid', $sql, ['modname' => 'videoplaylist', 'cmid' => $context->instanceid]);
+        $userlist->add_from_sql('userid', $sql, ['modname' => 'videotimeline', 'cmid' => $context->instanceid]);
     }
 
     /**
@@ -112,16 +112,16 @@ class provider implements
             if (!$context instanceof \context_module) {
                 continue;
             }
-            $cm = get_coursemodule_from_id('videoplaylist', $context->instanceid);
+            $cm = get_coursemodule_from_id('videotimeline', $context->instanceid);
             if (!$cm) {
                 continue;
             }
             $sql = "SELECT p.*, i.title, i.sortorder
-                      FROM {videoplaylist_progress} p
-                      JOIN {videoplaylist_items} i ON i.id = p.itemid
-                     WHERE p.videoplaylistid = :videoplaylistid AND p.userid = :userid
+                      FROM {videotimeline_progress} p
+                      JOIN {videotimeline_items} i ON i.id = p.itemid
+                     WHERE p.videotimelineid = :videotimelineid AND p.userid = :userid
                   ORDER BY i.sortorder";
-            $records = $DB->get_records_sql($sql, ['videoplaylistid' => $cm->instance, 'userid' => $userid]);
+            $records = $DB->get_records_sql($sql, ['videotimelineid' => $cm->instance, 'userid' => $userid]);
             if (!$records) {
                 continue;
             }
@@ -151,9 +151,9 @@ class provider implements
         if (!$context instanceof \context_module) {
             return;
         }
-        $cm = get_coursemodule_from_id('videoplaylist', $context->instanceid);
+        $cm = get_coursemodule_from_id('videotimeline', $context->instanceid);
         if ($cm) {
-            $DB->delete_records('videoplaylist_progress', ['videoplaylistid' => $cm->instance]);
+            $DB->delete_records('videotimeline_progress', ['videotimelineid' => $cm->instance]);
         }
     }
 
@@ -169,9 +169,9 @@ class provider implements
             if (!$context instanceof \context_module) {
                 continue;
             }
-            $cm = get_coursemodule_from_id('videoplaylist', $context->instanceid);
+            $cm = get_coursemodule_from_id('videotimeline', $context->instanceid);
             if ($cm) {
-                $DB->delete_records('videoplaylist_progress', ['videoplaylistid' => $cm->instance, 'userid' => $userid]);
+                $DB->delete_records('videotimeline_progress', ['videotimelineid' => $cm->instance, 'userid' => $userid]);
             }
         }
     }
@@ -187,12 +187,12 @@ class provider implements
         if (!$context instanceof \context_module || !$userlist->get_userids()) {
             return;
         }
-        $cm = get_coursemodule_from_id('videoplaylist', $context->instanceid);
+        $cm = get_coursemodule_from_id('videotimeline', $context->instanceid);
         if (!$cm) {
             return;
         }
         [$insql, $params] = $DB->get_in_or_equal($userlist->get_userids(), SQL_PARAMS_NAMED);
-        $params['videoplaylistid'] = $cm->instance;
-        $DB->delete_records_select('videoplaylist_progress', "videoplaylistid = :videoplaylistid AND userid $insql", $params);
+        $params['videotimelineid'] = $cm->instance;
+        $DB->delete_records_select('videotimeline_progress', "videotimelineid = :videotimelineid AND userid $insql", $params);
     }
 }

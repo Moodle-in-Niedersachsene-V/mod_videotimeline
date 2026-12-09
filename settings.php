@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Site settings of mod_videoplaylist.
+ * Site settings of mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,9 +26,9 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_configtextarea(
-        'mod_videoplaylist/peertubehosts',
-        get_string('settings_peertubehosts', 'mod_videoplaylist'),
-        get_string('settings_peertubehosts_desc', 'mod_videoplaylist'),
+        'mod_videotimeline/peertubehosts',
+        get_string('settings_peertubehosts', 'mod_videotimeline'),
+        get_string('settings_peertubehosts_desc', 'mod_videotimeline'),
         '',
         PARAM_RAW_TRIMMED,
         60,
@@ -36,9 +36,9 @@ if ($ADMIN->fulltree) {
     ));
 
     $settings->add(new admin_setting_configcheckbox(
-        'mod_videoplaylist/peertubep2p',
-        get_string('settings_peertubep2p', 'mod_videoplaylist'),
-        get_string('settings_peertubep2p_desc', 'mod_videoplaylist'),
+        'mod_videotimeline/peertubep2p',
+        get_string('settings_peertubep2p', 'mod_videotimeline'),
+        get_string('settings_peertubep2p_desc', 'mod_videotimeline'),
         0
     ));
 }

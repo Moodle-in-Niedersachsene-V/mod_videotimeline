@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * English strings for mod_videoplaylist.
+ * English strings for mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,13 +25,13 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['addclip'] = 'Add clip';
-$string['backtoplaylist'] = 'Back to the playlist';
+$string['backtotimeline'] = 'Back to the timeline';
 $string['clipdeleted'] = 'The clip was deleted.';
 $string['clipnotplayable'] = 'This clip cannot be played: the video is not on an allowed PeerTube instance.';
 $string['clipnumber'] = 'Clip {$a}';
 $string['clipsaved'] = 'The clip was saved.';
 $string['clipsinfo'] = 'After saving, add the clips on the page "Edit clips".';
-$string['clipsinfo_help'] = 'The videos of the playlist are added, sorted and set up on their own page, the timeline. Open it after saving with the button "Edit clips" or in the activity menu.';
+$string['clipsinfo_help'] = 'The clips are added, sorted and set up on their own page. Open it after saving with the button "Edit clips" or in the activity menu.';
 $string['clipswatched'] = 'Clips watched';
 $string['cliptitle'] = 'Title';
 $string['cliptitle_help'] = 'Title of the clip on the timeline. If you leave it empty, the title of the PeerTube video is used.';
@@ -50,28 +50,28 @@ $string['editintro'] = 'The clips play from left to right. Drag a clip by its ha
 $string['errorinvalidpercent'] = 'Enter a value between 1 and 100.';
 $string['errorloadclip'] = 'The clip could not be loaded. Please reload the page.';
 $string['errorpeertubehost'] = 'Only videos from these PeerTube instances can be used: {$a}';
-$string['errorpeertubenohosts'] = 'No PeerTube instance is allowed yet. Ask the site administrator to enter one in the settings of the video playlist.';
+$string['errorpeertubenohosts'] = 'No PeerTube instance is allowed yet. Ask the site administrator to enter one in the settings of the video timeline.';
 $string['errorpeertubenotfound'] = 'PeerTube does not know this video.';
 $string['errorpeertubeprivate'] = 'This video is private, internal or protected by a password. Learners cannot watch it. Set it to "Unlisted" in PeerTube.';
 $string['errorpeertubeurl'] = 'This is not the address of a PeerTube video. Choose the video with the file picker.';
-$string['errortoomanyclips'] = 'A playlist can have at most {$a} clips.';
+$string['errortoomanyclips'] = 'A timeline can have at most {$a} clips.';
 $string['eventitemcreated'] = 'Clip added';
 $string['eventitemdeleted'] = 'Clip deleted';
 $string['eventitemsreordered'] = 'Clips reordered';
 $string['eventitemupdated'] = 'Clip changed';
-$string['finished'] = 'You have reached the end of the playlist.';
-$string['modulename'] = 'Video playlist';
-$string['modulename_help'] = 'A video playlist plays several PeerTube videos one after another, like clips on a timeline. For every clip the teacher decides whether the next clip starts right away or whether playback stops and a text, for example a task, is shown first. Moodle records which parts of each clip a learner has watched; this can be used for activity completion. Teachers see the progress of each learner in a report.';
-$string['modulenameplural'] = 'Video playlists';
+$string['finished'] = 'You have reached the end of the timeline.';
+$string['modulename'] = 'Video timeline';
+$string['modulename_help'] = 'A video timeline plays several PeerTube videos one after another, like clips on a timeline. For every clip the teacher decides whether the next clip starts right away or whether playback stops and a text, for example a task, is shown first. Moodle records which parts of each clip a learner has watched; this can be used for activity completion. Teachers see the progress of each learner in a report.';
+$string['modulenameplural'] = 'Video timelines';
 $string['moveclip'] = 'Move clip "{$a}"';
 $string['nextclip'] = 'Next: {$a}';
-$string['noclips'] = 'This playlist has no clips yet.';
+$string['noclips'] = 'This timeline has no clips yet.';
 $string['noclipsyet'] = 'No clips yet. Add the first clip.';
 $string['nolearners'] = 'There are no learners in this activity.';
 $string['pauselabel'] = 'Between two clips';
 $string['playnext'] = 'Play "{$a}"';
-$string['pluginadministration'] = 'Video playlist administration';
-$string['pluginname'] = 'Video playlist';
+$string['pluginadministration'] = 'Video timeline administration';
+$string['pluginname'] = 'Video timeline';
 $string['privacy:metadata:peertube'] = 'The clips are loaded by the learner’s browser from the PeerTube instance. Moodle sends no personal data to PeerTube; only the address of the Moodle site is passed on.';
 $string['privacy:metadata:peertube:ipaddress'] = 'The IP address of the learner’s device, which the PeerTube instance sees when the clip is loaded.';
 $string['privacy:metadata:progress'] = 'Which parts of each clip a user has watched.';
@@ -95,14 +95,14 @@ $string['summary'] = '{$a->done} of {$a->total} clips watched';
 $string['timeline'] = 'Timeline';
 $string['transition'] = 'After this clip';
 $string['transition_continue'] = 'Start the next clip';
-$string['transition_help'] = '"Start the next clip": the playlist goes on without a stop. "Stop and show a text": playback stops after the clip, the text below is shown, and learners go on with a button. Use this for a task or a question to think about.';
+$string['transition_help'] = '"Start the next clip": playback goes on without a stop. "Stop and show a text": playback stops after the clip, the text below is shown, and learners go on with a button. Use this for a task or a question to think about.';
 $string['transition_stop'] = 'Stop and show a text';
 $string['transitiontext'] = 'Text after the clip';
 $string['transitiontext_help'] = 'Shown when playback stops after this clip, for example a task or a question. Learners continue with the next clip by a button.';
-$string['videoplaylist:addinstance'] = 'Add a video playlist';
-$string['videoplaylist:manage'] = 'Edit the clips of a video playlist';
-$string['videoplaylist:view'] = 'View a video playlist';
-$string['videoplaylist:viewreports'] = 'View the progress of all learners';
+$string['videotimeline:addinstance'] = 'Add a video timeline';
+$string['videotimeline:manage'] = 'Edit the clips of a video timeline';
+$string['videotimeline:view'] = 'View a video timeline';
+$string['videotimeline:viewreports'] = 'View the progress of all learners';
 $string['videourl'] = 'PeerTube video';
 $string['videourl_help'] = 'Choose the video with the file picker button: the PeerTube repository lists the videos of your channel. You can also paste the address of a video. The video must be public or unlisted, so that learners can watch it without a PeerTube account.';
 $string['videourl_placeholder'] = 'e.g. {$a}/w/…';

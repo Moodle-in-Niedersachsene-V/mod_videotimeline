@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\external;
+namespace mod_videotimeline\external;
 
 use core_external\external_api;
 
 /**
  * Tests for storing watched segments through the web service.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_videoplaylist\external\save_segments::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_videotimeline\external\save_segments::class)]
 final class save_segments_test extends \advanced_testcase {
     /**
      * An enrolled learner stores progress for a clip of the activity.
@@ -35,11 +35,11 @@ final class save_segments_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $student = $generator->create_and_enrol($course, 'student');
-        $videoplaylist = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $item = $generator->get_plugin_generator('mod_videoplaylist')->create_item($videoplaylist, ['duration' => 20]);
+        $videotimeline = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $item = $generator->get_plugin_generator('mod_videotimeline')->create_item($videotimeline, ['duration' => 20]);
         $this->setUser($student);
 
-        $result = save_segments::execute((int) $videoplaylist->cmid, (int) $item->id, [['start' => 0, 'end' => 10]], 10, 20);
+        $result = save_segments::execute((int) $videotimeline->cmid, (int) $item->id, [['start' => 0, 'end' => 10]], 10, 20);
         $result = external_api::clean_returnvalue(save_segments::execute_returns(), $result);
         $this->assertSame(50, $result['percent']);
         $this->assertSame([['start' => 0.0, 'end' => 10.0]], $result['ranges']);
@@ -53,9 +53,9 @@ final class save_segments_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $student = $generator->create_and_enrol($course, 'student');
-        $first = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $second = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $item = $generator->get_plugin_generator('mod_videoplaylist')->create_item($second);
+        $first = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $second = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $item = $generator->get_plugin_generator('mod_videotimeline')->create_item($second);
         $this->setUser($student);
 
         $this->expectException(\dml_missing_record_exception::class);
@@ -71,13 +71,13 @@ final class save_segments_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $student = $generator->create_and_enrol($course, 'student');
-        $videoplaylist = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $item = $generator->get_plugin_generator('mod_videoplaylist')->create_item($videoplaylist);
+        $videotimeline = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $item = $generator->get_plugin_generator('mod_videotimeline')->create_item($videotimeline);
         $roleid = $DB->get_field('role', 'id', ['shortname' => 'student']);
-        assign_capability('mod/videoplaylist:view', CAP_PROHIBIT, $roleid, \context_module::instance($videoplaylist->cmid));
+        assign_capability('mod/videotimeline:view', CAP_PROHIBIT, $roleid, \context_module::instance($videotimeline->cmid));
         $this->setUser($student);
 
         $this->expectException(\required_capability_exception::class);
-        save_segments::execute((int) $videoplaylist->cmid, (int) $item->id, [['start' => 0, 'end' => 10]], 10, 100);
+        save_segments::execute((int) $videotimeline->cmid, (int) $item->id, [['start' => 0, 'end' => 10]], 10, 100);
     }
 }

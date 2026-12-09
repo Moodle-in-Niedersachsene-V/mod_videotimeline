@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\local;
+namespace mod_videotimeline\local;
 
 /**
  * Tests for sorting and deleting clips.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_videoplaylist\local\items::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_videotimeline\local\items::class)]
 final class items_test extends \advanced_testcase {
     /**
      * A new order is stored; a list that does not contain every clip is refused.
@@ -33,19 +33,19 @@ final class items_test extends \advanced_testcase {
         $this->setAdminUser();
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
-        $videoplaylist = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $context = \context_module::instance($videoplaylist->cmid);
-        $plugingenerator = $generator->get_plugin_generator('mod_videoplaylist');
-        $a = $plugingenerator->create_item($videoplaylist, ['title' => 'A']);
-        $b = $plugingenerator->create_item($videoplaylist, ['title' => 'B']);
-        $c = $plugingenerator->create_item($videoplaylist, ['title' => 'C']);
+        $videotimeline = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $context = \context_module::instance($videotimeline->cmid);
+        $plugingenerator = $generator->get_plugin_generator('mod_videotimeline');
+        $a = $plugingenerator->create_item($videotimeline, ['title' => 'A']);
+        $b = $plugingenerator->create_item($videotimeline, ['title' => 'B']);
+        $c = $plugingenerator->create_item($videotimeline, ['title' => 'C']);
 
-        items::reorder($videoplaylist, [$c->id, $a->id, $b->id], $context);
-        $titles = array_values(array_map(fn($item) => $item->title, items::get_items((int) $videoplaylist->id)));
+        items::reorder($videotimeline, [$c->id, $a->id, $b->id], $context);
+        $titles = array_values(array_map(fn($item) => $item->title, items::get_items((int) $videotimeline->id)));
         $this->assertSame(['C', 'A', 'B'], $titles);
 
         $this->expectException(\invalid_parameter_exception::class);
-        items::reorder($videoplaylist, [$c->id, $a->id], $context);
+        items::reorder($videotimeline, [$c->id, $a->id], $context);
     }
 
     /**
@@ -58,16 +58,16 @@ final class items_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $user = $generator->create_user();
-        $videoplaylist = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $context = \context_module::instance($videoplaylist->cmid);
-        $plugingenerator = $generator->get_plugin_generator('mod_videoplaylist');
-        $a = $plugingenerator->create_item($videoplaylist, ['title' => 'A']);
-        $b = $plugingenerator->create_item($videoplaylist, ['title' => 'B']);
+        $videotimeline = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $context = \context_module::instance($videotimeline->cmid);
+        $plugingenerator = $generator->get_plugin_generator('mod_videotimeline');
+        $a = $plugingenerator->create_item($videotimeline, ['title' => 'A']);
+        $b = $plugingenerator->create_item($videotimeline, ['title' => 'B']);
         progress::record($a, (int) $user->id, [['start' => 0, 'end' => 20]], 20, 100, 1000);
 
         items::delete($a, $context);
-        $this->assertFalse($DB->record_exists('videoplaylist_progress', ['itemid' => $a->id]));
-        $remaining = items::get_items((int) $videoplaylist->id);
+        $this->assertFalse($DB->record_exists('videotimeline_progress', ['itemid' => $a->id]));
+        $remaining = items::get_items((int) $videotimeline->id);
         $this->assertSame([(int) $b->id], array_map('intval', array_keys($remaining)));
         $this->assertSame(0, (int) $remaining[$b->id]->sortorder);
     }

@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * External functions of mod_videoplaylist.
+ * External functions of mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,20 +25,20 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
-    'mod_videoplaylist_save_segments' => [
-        'classname' => 'mod_videoplaylist\external\save_segments',
+    'mod_videotimeline_save_segments' => [
+        'classname' => 'mod_videotimeline\external\save_segments',
         'methodname' => 'execute',
         'description' => 'Store the parts of a clip the current user has watched.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'mod/videoplaylist:view',
+        'capabilities' => 'mod/videotimeline:view',
     ],
-    'mod_videoplaylist_reorder_items' => [
-        'classname' => 'mod_videoplaylist\external\reorder_items',
+    'mod_videotimeline_reorder_items' => [
+        'classname' => 'mod_videotimeline\external\reorder_items',
         'methodname' => 'execute',
         'description' => 'Store the order of the clips on the timeline.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'mod/videoplaylist:manage',
+        'capabilities' => 'mod/videotimeline:manage',
     ],
 ];

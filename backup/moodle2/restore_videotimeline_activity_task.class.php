@@ -15,25 +15,25 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Restore task of mod_videoplaylist.
+ * Restore task of mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot . '/mod/videoplaylist/backup/moodle2/restore_videoplaylist_stepslib.php');
+require_once($CFG->dirroot . '/mod/videotimeline/backup/moodle2/restore_videotimeline_stepslib.php');
 
 /**
- * Restore task of a video playlist.
+ * Restore task of a video timeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class restore_videoplaylist_activity_task extends restore_activity_task {
+class restore_videotimeline_activity_task extends restore_activity_task {
     /**
      * No particular settings for this activity.
      */
@@ -44,7 +44,7 @@ class restore_videoplaylist_activity_task extends restore_activity_task {
      * Define the restore steps.
      */
     protected function define_my_steps(): void {
-        $this->add_step(new restore_videoplaylist_activity_structure_step('videoplaylist_structure', 'videoplaylist.xml'));
+        $this->add_step(new restore_videotimeline_activity_structure_step('videotimeline_structure', 'videotimeline.xml'));
     }
 
     /**
@@ -54,8 +54,8 @@ class restore_videoplaylist_activity_task extends restore_activity_task {
      */
     public static function define_decode_contents(): array {
         return [
-            new restore_decode_content('videoplaylist', ['intro'], 'videoplaylist'),
-            new restore_decode_content('videoplaylist_items', ['transitiontext'], 'videoplaylist_item'),
+            new restore_decode_content('videotimeline', ['intro'], 'videotimeline'),
+            new restore_decode_content('videotimeline_items', ['transitiontext'], 'videotimeline_item'),
         ];
     }
 
@@ -66,8 +66,8 @@ class restore_videoplaylist_activity_task extends restore_activity_task {
      */
     public static function define_decode_rules(): array {
         return [
-            new restore_decode_rule('VIDEOPLAYLISTVIEWBYID', '/mod/videoplaylist/view.php?id=$1', 'course_module'),
-            new restore_decode_rule('VIDEOPLAYLISTINDEX', '/mod/videoplaylist/index.php?id=$1', 'course'),
+            new restore_decode_rule('VIDEOTIMELINEVIEWBYID', '/mod/videotimeline/view.php?id=$1', 'course_module'),
+            new restore_decode_rule('VIDEOTIMELINEINDEX', '/mod/videotimeline/index.php?id=$1', 'course'),
         ];
     }
 
@@ -78,7 +78,7 @@ class restore_videoplaylist_activity_task extends restore_activity_task {
      */
     public static function define_restore_log_rules(): array {
         return [
-            new restore_log_rule('videoplaylist', 'view', 'view.php?id={course_module}', '{videoplaylist}'),
+            new restore_log_rule('videotimeline', 'view', 'view.php?id={course_module}', '{videotimeline}'),
         ];
     }
 
@@ -89,7 +89,7 @@ class restore_videoplaylist_activity_task extends restore_activity_task {
      */
     public static function define_restore_log_rules_for_course(): array {
         return [
-            new restore_log_rule('videoplaylist', 'view all', 'index.php?id={course}', null),
+            new restore_log_rule('videotimeline', 'view all', 'index.php?id={course}', null),
         ];
     }
 }

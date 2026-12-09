@@ -20,7 +20,7 @@
  * are sent every few seconds and when playback stops. The server checks them and answers with the
  * watched share of the clip.
  *
- * @module     mod_videoplaylist/progress
+ * @module     mod_videotimeline/progress
  * @copyright  2026 Moodle in Niedersachsen e. V.
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -109,7 +109,7 @@ export default class ProgressTracker {
         this.lastReport = Date.now();
         this.sending = true;
         return Ajax.call([{
-            methodname: 'mod_videoplaylist_save_segments',
+            methodname: 'mod_videotimeline_save_segments',
             args: {
                 cmid: this.cmid,
                 itemid: this.itemid,

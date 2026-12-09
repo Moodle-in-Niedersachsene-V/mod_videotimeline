@@ -15,15 +15,15 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Data generator for mod_videoplaylist.
+ * Data generator for mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class mod_videoplaylist_generator extends testing_module_generator {
+class mod_videotimeline_generator extends testing_module_generator {
     /**
-     * Create a video playlist. A completionwatchedpercent greater than 0 enables the completion rule.
+     * Create a video timeline. A completionwatchedpercent greater than 0 enables the completion rule.
      *
      * @param array|stdClass|null $record Instance data.
      * @param array|null $options Generator options.
@@ -39,16 +39,16 @@ class mod_videoplaylist_generator extends testing_module_generator {
     /**
      * Add a clip directly to the database (without asking PeerTube).
      *
-     * @param stdClass $videoplaylist Activity record.
+     * @param stdClass $videotimeline Activity record.
      * @param array $record Clip data; defaults: a 100 second clip that continues with the next one.
      * @return stdClass Clip record.
      */
-    public function create_item(stdClass $videoplaylist, array $record = []): stdClass {
+    public function create_item(stdClass $videotimeline, array $record = []): stdClass {
         global $DB;
         $now = time();
         $item = (object) array_merge([
-            'videoplaylistid' => $videoplaylist->id,
-            'sortorder' => $DB->count_records('videoplaylist_items', ['videoplaylistid' => $videoplaylist->id]),
+            'videotimelineid' => $videotimeline->id,
+            'sortorder' => $DB->count_records('videotimeline_items', ['videotimelineid' => $videotimeline->id]),
             'title' => 'Clip',
             'videourl' => 'https://tube.example.org/w/9c9de5e8-0a1e-484a-b099-e80766180a6d',
             'duration' => 100,
@@ -58,7 +58,7 @@ class mod_videoplaylist_generator extends testing_module_generator {
             'timecreated' => $now,
             'timemodified' => $now,
         ], $record);
-        $item->id = $DB->insert_record('videoplaylist_items', $item);
+        $item->id = $DB->insert_record('videotimeline_items', $item);
         return $item;
     }
 }

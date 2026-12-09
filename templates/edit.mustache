@@ -15,9 +15,9 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template mod_videoplaylist/edit
+    @template mod_videotimeline/edit
 
-    Timeline editor: the clips side by side, sortable by drag and drop (mod_videoplaylist/edit).
+    Timeline editor: the clips side by side, sortable by drag and drop (mod_videotimeline/edit).
 
     Context variables required for this template:
     * listid - Id of the timeline list
@@ -28,7 +28,7 @@
 
     Example context (json):
     {
-        "listid": "videoplaylist-timeline1",
+        "listid": "videotimeline-timeline1",
         "hasclips": true,
         "clips": [
             {"id": 1, "number": 1, "title": "Introduction", "titletext": "Introduction", "durationtext": "2 mins",
@@ -41,43 +41,43 @@
         "viewurl": "#"
     }
 }}
-<div class="mod-videoplaylist-editor">
-    <p class="text-muted">{{#str}} editintro, mod_videoplaylist {{/str}}</p>
+<div class="mod-videotimeline-editor">
+    <p class="text-muted">{{#str}} editintro, mod_videotimeline {{/str}}</p>
     <div class="d-flex flex-wrap gap-2 mb-3">
-        {{#canadd}}<a class="btn btn-primary" href="{{addurl}}">{{#str}} addclip, mod_videoplaylist {{/str}}</a>{{/canadd}}
-        <a class="btn btn-secondary" href="{{viewurl}}">{{#str}} backtoplaylist, mod_videoplaylist {{/str}}</a>
+        {{#canadd}}<a class="btn btn-primary" href="{{addurl}}">{{#str}} addclip, mod_videotimeline {{/str}}</a>{{/canadd}}
+        <a class="btn btn-secondary" href="{{viewurl}}">{{#str}} backtotimeline, mod_videotimeline {{/str}}</a>
     </div>
 
     {{^hasclips}}
-        <div class="alert alert-info">{{#str}} noclipsyet, mod_videoplaylist {{/str}}</div>
+        <div class="alert alert-info">{{#str}} noclipsyet, mod_videotimeline {{/str}}</div>
     {{/hasclips}}
 
     {{#hasclips}}
-        <ol id="{{listid}}" class="mod-videoplaylist-edittimeline list-unstyled" aria-label="{{#str}} timeline, mod_videoplaylist {{/str}}">
+        <ol id="{{listid}}" class="mod-videotimeline-edittimeline list-unstyled" aria-label="{{#str}} timeline, mod_videotimeline {{/str}}">
             {{#clips}}
-                <li class="mod-videoplaylist-editclip card" data-itemid="{{id}}" data-cliptitle="{{titletext}}">
+                <li class="mod-videotimeline-editclip card" data-itemid="{{id}}" data-cliptitle="{{titletext}}">
                     <div class="card-body p-2">
                         <div class="d-flex align-items-start gap-2">
-                            <span data-drag-type="move" class="mod-videoplaylist-draghandle">
-                                {{#pix}} i/dragdrop, core, {{#str}} moveclip, mod_videoplaylist, {{titletext}} {{/str}} {{/pix}}
+                            <span data-drag-type="move" class="mod-videotimeline-draghandle">
+                                {{#pix}} i/dragdrop, core, {{#str}} moveclip, mod_videotimeline, {{titletext}} {{/str}} {{/pix}}
                             </span>
                             <span class="badge bg-secondary" data-region="clipnumber">{{number}}</span>
-                            <span class="mod-videoplaylist-editcliptitle fw-bold">{{{title}}}</span>
+                            <span class="mod-videotimeline-editcliptitle fw-bold">{{{title}}}</span>
                         </div>
                         <div class="small text-muted mt-1">
                             {{#durationtext}}<span>{{durationtext}}</span>{{/durationtext}}
-                            {{#stop}}<span class="badge bg-warning text-dark">{{#str}} stopafter, mod_videoplaylist {{/str}}</span>{{/stop}}
-                            {{^stop}}<span class="badge bg-light text-dark">{{#str}} continueafter, mod_videoplaylist {{/str}}</span>{{/stop}}
+                            {{#stop}}<span class="badge bg-warning text-dark">{{#str}} stopafter, mod_videotimeline {{/str}}</span>{{/stop}}
+                            {{^stop}}<span class="badge bg-light text-dark">{{#str}} continueafter, mod_videotimeline {{/str}}</span>{{/stop}}
                         </div>
                         {{^playable}}
-                            <div class="small text-danger mt-1">{{#str}} clipnotplayable, mod_videoplaylist {{/str}}</div>
+                            <div class="small text-danger mt-1">{{#str}} clipnotplayable, mod_videotimeline {{/str}}</div>
                         {{/playable}}
                         <div class="mt-2 d-flex gap-1">
                             <a class="btn btn-sm btn-outline-secondary" href="{{editurl}}">
-                                {{#pix}} t/edit, core, {{#str}} editclipnamed, mod_videoplaylist, {{titletext}} {{/str}} {{/pix}}
+                                {{#pix}} t/edit, core, {{#str}} editclipnamed, mod_videotimeline, {{titletext}} {{/str}} {{/pix}}
                             </a>
                             <a class="btn btn-sm btn-outline-danger" href="{{deleteurl}}">
-                                {{#pix}} t/delete, core, {{#str}} deleteclipnamed, mod_videoplaylist, {{titletext}} {{/str}} {{/pix}}
+                                {{#pix}} t/delete, core, {{#str}} deleteclipnamed, mod_videotimeline, {{titletext}} {{/str}} {{/pix}}
                             </a>
                         </div>
                     </div>

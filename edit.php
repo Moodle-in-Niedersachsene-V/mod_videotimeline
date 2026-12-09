@@ -15,50 +15,50 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Timeline of a video playlist: add, change, sort and delete clips.
+ * Timeline of a video timeline: add, change, sort and delete clips.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../config.php');
 
-use mod_videoplaylist\form\item_form;
-use mod_videoplaylist\local\items;
+use mod_videotimeline\form\item_form;
+use mod_videotimeline\local\items;
 
 $cmid = required_param('cmid', PARAM_INT);
 $action = optional_param('action', '', PARAM_ALPHA);
 $itemid = optional_param('itemid', 0, PARAM_INT);
 $confirm = optional_param('confirm', 0, PARAM_BOOL);
 
-$cm = get_coursemodule_from_id('videoplaylist', $cmid, 0, false, MUST_EXIST);
+$cm = get_coursemodule_from_id('videotimeline', $cmid, 0, false, MUST_EXIST);
 $course = get_course($cm->course);
-$videoplaylist = $DB->get_record('videoplaylist', ['id' => $cm->instance], '*', MUST_EXIST);
+$videotimeline = $DB->get_record('videotimeline', ['id' => $cm->instance], '*', MUST_EXIST);
 
-$baseurl = new moodle_url('/mod/videoplaylist/edit.php', ['cmid' => $cm->id]);
+$baseurl = new moodle_url('/mod/videotimeline/edit.php', ['cmid' => $cm->id]);
 $PAGE->set_url($baseurl);
 require_login($course, false, $cm);
 $context = context_module::instance($cm->id);
-require_capability('mod/videoplaylist:manage', $context);
+require_capability('mod/videotimeline:manage', $context);
 
-$PAGE->set_title(format_string($videoplaylist->name) . ': ' . get_string('editclips', 'mod_videoplaylist'));
+$PAGE->set_title(format_string($videotimeline->name) . ': ' . get_string('editclips', 'mod_videotimeline'));
 $PAGE->set_heading(format_string($course->fullname));
-$PAGE->set_activity_record($videoplaylist);
+$PAGE->set_activity_record($videotimeline);
 $PAGE->activityheader->disable();
 
-$item = $itemid ? items::get_item($itemid, (int) $videoplaylist->id) : null;
+$item = $itemid ? items::get_item($itemid, (int) $videotimeline->id) : null;
 
 // Delete a clip after confirmation.
 if ($action === 'delete' && $item) {
     if ($confirm && confirm_sesskey()) {
         items::delete($item, $context);
-        redirect($baseurl, get_string('clipdeleted', 'mod_videoplaylist'), null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect($baseurl, get_string('clipdeleted', 'mod_videotimeline'), null, \core\output\notification::NOTIFY_SUCCESS);
     }
     echo $OUTPUT->header();
-    echo $OUTPUT->heading(get_string('deleteclip', 'mod_videoplaylist'));
+    echo $OUTPUT->heading(get_string('deleteclip', 'mod_videotimeline'));
     echo $OUTPUT->confirm(
-        get_string('deleteclipconfirm', 'mod_videoplaylist', format_string($item->title, true, ['context' => $context])),
+        get_string('deleteclipconfirm', 'mod_videotimeline', format_string($item->title, true, ['context' => $context])),
         new moodle_url($baseurl, ['action' => 'delete', 'itemid' => $item->id, 'confirm' => 1, 'sesskey' => sesskey()]),
         $baseurl
     );
@@ -78,9 +78,9 @@ if ($action === 'add' || $action === 'edit') {
         if ($action === 'edit' && $item) {
             items::update($item, $data, $context);
         } else {
-            items::create($videoplaylist, $data, $context);
+            items::create($videotimeline, $data, $context);
         }
-        redirect($baseurl, get_string('clipsaved', 'mod_videoplaylist'), null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect($baseurl, get_string('clipsaved', 'mod_videotimeline'), null, \core\output\notification::NOTIFY_SUCCESS);
     }
     if ($item) {
         $form->set_data([
@@ -93,7 +93,7 @@ if ($action === 'add' || $action === 'edit') {
         ]);
     }
     echo $OUTPUT->header();
-    echo $OUTPUT->heading(get_string($item ? 'editclip' : 'addclip', 'mod_videoplaylist'));
+    echo $OUTPUT->heading(get_string($item ? 'editclip' : 'addclip', 'mod_videotimeline'));
     $form->display();
     echo $OUTPUT->footer();
     exit;
@@ -102,7 +102,7 @@ if ($action === 'add' || $action === 'edit') {
 // Timeline with all clips.
 $clips = [];
 $number = 0;
-foreach (items::get_items((int) $videoplaylist->id) as $record) {
+foreach (items::get_items((int) $videotimeline->id) as $record) {
     $number++;
     $title = format_string($record->title, true, ['context' => $context]);
     $clips[] = [
@@ -112,26 +112,26 @@ foreach (items::get_items((int) $videoplaylist->id) as $record) {
         'titletext' => format_string($record->title, true, ['context' => $context, 'escape' => false]),
         'durationtext' => $record->duration > 0 ? format_time((int) $record->duration) : '',
         'stop' => (int) $record->transition === items::TRANSITION_STOP,
-        'playable' => \mod_videoplaylist\local\peertube::get_allowed_video((string) $record->videourl) !== null,
+        'playable' => \mod_videotimeline\local\peertube::get_allowed_video((string) $record->videourl) !== null,
         'editurl' => (new moodle_url($baseurl, ['action' => 'edit', 'itemid' => $record->id]))->out(false),
         'deleteurl' => (new moodle_url($baseurl, ['action' => 'delete', 'itemid' => $record->id]))->out(false),
     ];
 }
 
-$listid = html_writer::random_id('videoplaylist-timeline');
+$listid = html_writer::random_id('videotimeline-timeline');
 $templatedata = [
     'listid' => $listid,
     'hasclips' => !empty($clips),
     'clips' => $clips,
     'canadd' => count($clips) < items::MAX_ITEMS,
     'addurl' => (new moodle_url($baseurl, ['action' => 'add']))->out(false),
-    'viewurl' => (new moodle_url('/mod/videoplaylist/view.php', ['id' => $cm->id]))->out(false),
+    'viewurl' => (new moodle_url('/mod/videotimeline/view.php', ['id' => $cm->id]))->out(false),
 ];
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('editclips', 'mod_videoplaylist'));
-echo $OUTPUT->render_from_template('mod_videoplaylist/edit', $templatedata);
+echo $OUTPUT->heading(get_string('editclips', 'mod_videotimeline'));
+echo $OUTPUT->render_from_template('mod_videotimeline/edit', $templatedata);
 if ($clips) {
-    $PAGE->requires->js_call_amd('mod_videoplaylist/edit', 'init', [$listid, (int) $cm->id]);
+    $PAGE->requires->js_call_amd('mod_videotimeline/edit', 'init', [$listid, (int) $cm->id]);
 }
 echo $OUTPUT->footer();

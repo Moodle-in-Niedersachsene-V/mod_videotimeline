@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="mod/videoplaylist/db" VERSION="20261120" COMMENT="XMLDB file for Moodle mod/videoplaylist"
+<XMLDB PATH="mod/videotimeline/db" VERSION="20261209" COMMENT="XMLDB file for Moodle mod/videotimeline"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="videoplaylist" COMMENT="Video playlist activities">
+    <TABLE NAME="videotimeline" COMMENT="Video timeline activities">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="course" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course the activity belongs to"/>
@@ -20,10 +20,10 @@
         <KEY NAME="course" TYPE="foreign" FIELDS="course" REFTABLE="course" REFFIELDS="id"/>
       </KEYS>
     </TABLE>
-    <TABLE NAME="videoplaylist_items" COMMENT="Clips on the timeline of a video playlist">
+    <TABLE NAME="videotimeline_items" COMMENT="Clips on the timeline of a video timeline activity">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
-        <FIELD NAME="videoplaylistid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Activity the clip belongs to"/>
+        <FIELD NAME="videotimelineid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Activity the clip belongs to"/>
         <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Position on the timeline, starting at 0"/>
         <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Title shown on the timeline"/>
         <FIELD NAME="videourl" TYPE="char" LENGTH="1333" NOTNULL="true" SEQUENCE="false" COMMENT="PeerTube watch or embed URL"/>
@@ -36,13 +36,13 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="videoplaylistid" TYPE="foreign" FIELDS="videoplaylistid" REFTABLE="videoplaylist" REFFIELDS="id"/>
+        <KEY NAME="videotimelineid" TYPE="foreign" FIELDS="videotimelineid" REFTABLE="videotimeline" REFFIELDS="id"/>
       </KEYS>
     </TABLE>
-    <TABLE NAME="videoplaylist_progress" COMMENT="Watched parts of a clip per user">
+    <TABLE NAME="videotimeline_progress" COMMENT="Watched parts of a clip per user">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
-        <FIELD NAME="videoplaylistid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Activity"/>
+        <FIELD NAME="videotimelineid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Activity"/>
         <FIELD NAME="itemid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Clip"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="User"/>
         <FIELD NAME="duration" TYPE="number" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" DECIMALS="2" COMMENT="Length of the clip used for the buckets"/>
@@ -55,8 +55,8 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="videoplaylistid" TYPE="foreign" FIELDS="videoplaylistid" REFTABLE="videoplaylist" REFFIELDS="id"/>
-        <KEY NAME="itemid" TYPE="foreign" FIELDS="itemid" REFTABLE="videoplaylist_items" REFFIELDS="id"/>
+        <KEY NAME="videotimelineid" TYPE="foreign" FIELDS="videotimelineid" REFTABLE="videotimeline" REFFIELDS="id"/>
+        <KEY NAME="itemid" TYPE="foreign" FIELDS="itemid" REFTABLE="videotimeline_items" REFFIELDS="id"/>
         <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>

@@ -27,7 +27,7 @@
  * - a request carries an id, the answer repeats the id with "result" or "error";
  * - a message with a method and without id is a notification (used for player events).
  *
- * @module     mod_videoplaylist/channel
+ * @module     mod_videotimeline/channel
  * @copyright  2026 Moodle in Niedersachsen e. V.
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

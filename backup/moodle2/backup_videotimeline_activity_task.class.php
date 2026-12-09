@@ -15,25 +15,25 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Backup task of mod_videoplaylist.
+ * Backup task of mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot . '/mod/videoplaylist/backup/moodle2/backup_videoplaylist_stepslib.php');
+require_once($CFG->dirroot . '/mod/videotimeline/backup/moodle2/backup_videotimeline_stepslib.php');
 
 /**
- * Backup task of a video playlist: one structure step with the clips and, with user data, the progress.
+ * Backup task of a video timeline: one structure step with the clips and, with user data, the progress.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class backup_videoplaylist_activity_task extends backup_activity_task {
+class backup_videotimeline_activity_task extends backup_activity_task {
     /**
      * No particular settings for this activity.
      */
@@ -44,7 +44,7 @@ class backup_videoplaylist_activity_task extends backup_activity_task {
      * Define the backup steps.
      */
     protected function define_my_steps(): void {
-        $this->add_step(new backup_videoplaylist_activity_structure_step('videoplaylist_structure', 'videoplaylist.xml'));
+        $this->add_step(new backup_videotimeline_activity_structure_step('videotimeline_structure', 'videotimeline.xml'));
     }
 
     /**
@@ -57,13 +57,13 @@ class backup_videoplaylist_activity_task extends backup_activity_task {
         global $CFG;
         $base = preg_quote($CFG->wwwroot, '/');
         $content = preg_replace(
-            '/(' . $base . '\/mod\/videoplaylist\/index.php\?id\=)([0-9]+)/',
-            '$@VIDEOPLAYLISTINDEX*$2@$',
+            '/(' . $base . '\/mod\/videotimeline\/index.php\?id\=)([0-9]+)/',
+            '$@VIDEOTIMELINEINDEX*$2@$',
             $content
         );
         $content = preg_replace(
-            '/(' . $base . '\/mod\/videoplaylist\/view.php\?id\=)([0-9]+)/',
-            '$@VIDEOPLAYLISTVIEWBYID*$2@$',
+            '/(' . $base . '\/mod\/videotimeline\/view.php\?id\=)([0-9]+)/',
+            '$@VIDEOTIMELINEVIEWBYID*$2@$',
             $content
         );
         return $content;

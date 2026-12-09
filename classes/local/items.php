@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\local;
+namespace mod_videotimeline\local;
 
 use context_module;
 use stdClass;
 
 /**
- * The clips on the timeline of a video playlist: create, change, sort, delete and export for the player.
+ * The clips on the timeline of a video timeline: create, change, sort, delete and export for the player.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,26 +39,26 @@ class items {
     /**
      * Clips of an activity in timeline order.
      *
-     * @param int $videoplaylistid Activity id.
+     * @param int $videotimelineid Activity id.
      * @return stdClass[] Records indexed by id.
      */
-    public static function get_items(int $videoplaylistid): array {
+    public static function get_items(int $videotimelineid): array {
         global $DB;
-        return $DB->get_records('videoplaylist_items', ['videoplaylistid' => $videoplaylistid], 'sortorder ASC, id ASC');
+        return $DB->get_records('videotimeline_items', ['videotimelineid' => $videotimelineid], 'sortorder ASC, id ASC');
     }
 
     /**
      * One clip of an activity.
      *
      * @param int $itemid Clip id.
-     * @param int $videoplaylistid Activity id the clip must belong to.
+     * @param int $videotimelineid Activity id the clip must belong to.
      * @return stdClass
      */
-    public static function get_item(int $itemid, int $videoplaylistid): stdClass {
+    public static function get_item(int $itemid, int $videotimelineid): stdClass {
         global $DB;
         return $DB->get_record(
-            'videoplaylist_items',
-            ['id' => $itemid, 'videoplaylistid' => $videoplaylistid],
+            'videotimeline_items',
+            ['id' => $itemid, 'videotimelineid' => $videotimelineid],
             '*',
             MUST_EXIST
         );
@@ -67,31 +67,31 @@ class items {
     /**
      * Add a clip at the end of the timeline.
      *
-     * @param stdClass $videoplaylist Activity record.
+     * @param stdClass $videotimeline Activity record.
      * @param stdClass $data Form data: videourl, title, transition, transitiontext (editor array).
      * @param context_module $context Activity context.
      * @return int New clip id.
      */
-    public static function create(stdClass $videoplaylist, stdClass $data, context_module $context): int {
+    public static function create(stdClass $videotimeline, stdClass $data, context_module $context): int {
         global $DB;
-        $count = $DB->count_records('videoplaylist_items', ['videoplaylistid' => $videoplaylist->id]);
+        $count = $DB->count_records('videotimeline_items', ['videotimelineid' => $videotimeline->id]);
         if ($count >= self::MAX_ITEMS) {
-            throw new \moodle_exception('errortoomanyclips', 'mod_videoplaylist', '', self::MAX_ITEMS);
+            throw new \moodle_exception('errortoomanyclips', 'mod_videotimeline', '', self::MAX_ITEMS);
         }
         $now = time();
         $record = self::normalise($data, $count + 1);
-        $record->videoplaylistid = $videoplaylist->id;
+        $record->videotimelineid = $videotimeline->id;
         $record->sortorder = $count;
         $record->timecreated = $now;
         $record->timemodified = $now;
-        $record->id = $DB->insert_record('videoplaylist_items', $record);
+        $record->id = $DB->insert_record('videotimeline_items', $record);
 
-        $event = \mod_videoplaylist\event\item_created::create([
+        $event = \mod_videotimeline\event\item_created::create([
             'objectid' => $record->id,
             'context' => $context,
-            'other' => ['videoplaylistid' => (int) $videoplaylist->id],
+            'other' => ['videotimelineid' => (int) $videotimeline->id],
         ]);
-        $event->add_record_snapshot('videoplaylist_items', $record);
+        $event->add_record_snapshot('videotimeline_items', $record);
         $event->trigger();
         return (int) $record->id;
     }
@@ -108,17 +108,17 @@ class items {
         $record = self::normalise($data, (int) $item->sortorder + 1);
         $record->id = $item->id;
         $record->timemodified = time();
-        $DB->update_record('videoplaylist_items', $record);
+        $DB->update_record('videotimeline_items', $record);
 
         // Progress measured for another video does not belong to the new one.
         if ($record->videourl !== $item->videourl) {
-            $DB->delete_records('videoplaylist_progress', ['itemid' => $item->id]);
+            $DB->delete_records('videotimeline_progress', ['itemid' => $item->id]);
         }
 
-        $event = \mod_videoplaylist\event\item_updated::create([
+        $event = \mod_videotimeline\event\item_updated::create([
             'objectid' => $item->id,
             'context' => $context,
-            'other' => ['videoplaylistid' => (int) $item->videoplaylistid],
+            'other' => ['videotimelineid' => (int) $item->videotimelineid],
         ]);
         $event->trigger();
     }
@@ -132,37 +132,37 @@ class items {
     public static function delete(stdClass $item, context_module $context): void {
         global $DB;
         $transaction = $DB->start_delegated_transaction();
-        $DB->delete_records('videoplaylist_progress', ['itemid' => $item->id]);
-        $DB->delete_records('videoplaylist_items', ['id' => $item->id]);
+        $DB->delete_records('videotimeline_progress', ['itemid' => $item->id]);
+        $DB->delete_records('videotimeline_items', ['id' => $item->id]);
         $position = 0;
-        foreach (self::get_items((int) $item->videoplaylistid) as $remaining) {
+        foreach (self::get_items((int) $item->videotimelineid) as $remaining) {
             if ((int) $remaining->sortorder !== $position) {
-                $DB->set_field('videoplaylist_items', 'sortorder', $position, ['id' => $remaining->id]);
+                $DB->set_field('videotimeline_items', 'sortorder', $position, ['id' => $remaining->id]);
             }
             $position++;
         }
         $transaction->allow_commit();
 
-        $event = \mod_videoplaylist\event\item_deleted::create([
+        $event = \mod_videotimeline\event\item_deleted::create([
             'objectid' => $item->id,
             'context' => $context,
-            'other' => ['videoplaylistid' => (int) $item->videoplaylistid],
+            'other' => ['videotimelineid' => (int) $item->videotimelineid],
         ]);
-        $event->add_record_snapshot('videoplaylist_items', $item);
+        $event->add_record_snapshot('videotimeline_items', $item);
         $event->trigger();
     }
 
     /**
      * Store a new order of the clips.
      *
-     * @param stdClass $videoplaylist Activity record.
+     * @param stdClass $videotimeline Activity record.
      * @param int[] $itemids All clip ids of the activity in the new order.
      * @param context_module $context Activity context.
      */
-    public static function reorder(stdClass $videoplaylist, array $itemids, context_module $context): void {
+    public static function reorder(stdClass $videotimeline, array $itemids, context_module $context): void {
         global $DB;
         $itemids = array_map('intval', $itemids);
-        $current = array_map('intval', array_keys(self::get_items((int) $videoplaylist->id)));
+        $current = array_map('intval', array_keys(self::get_items((int) $videotimeline->id)));
         $sortedrequest = $itemids;
         sort($sortedrequest);
         sort($current);
@@ -171,12 +171,12 @@ class items {
         }
         $transaction = $DB->start_delegated_transaction();
         foreach ($itemids as $position => $itemid) {
-            $DB->set_field('videoplaylist_items', 'sortorder', $position, ['id' => $itemid]);
+            $DB->set_field('videotimeline_items', 'sortorder', $position, ['id' => $itemid]);
         }
         $transaction->allow_commit();
 
-        $event = \mod_videoplaylist\event\items_reordered::create([
-            'objectid' => $videoplaylist->id,
+        $event = \mod_videotimeline\event\items_reordered::create([
+            'objectid' => $videotimeline->id,
             'context' => $context,
         ]);
         $event->trigger();
@@ -202,7 +202,7 @@ class items {
         }
         $title = trim((string) ($data->title ?? ''));
         if ($title === '') {
-            $title = $info['name'] !== '' ? $info['name'] : get_string('clipnumber', 'mod_videoplaylist', $number);
+            $title = $info['name'] !== '' ? $info['name'] : get_string('clipnumber', 'mod_videotimeline', $number);
         }
         $record->title = \core_text::substr($title, 0, 255);
         $record->duration = (int) $info['duration'];

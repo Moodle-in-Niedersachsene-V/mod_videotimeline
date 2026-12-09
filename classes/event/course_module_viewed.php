@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\event;
+namespace mod_videotimeline\event;
 
 /**
- * A user viewed a video playlist.
+ * A user viewed a video timeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,7 +28,7 @@ class course_module_viewed extends \core\event\course_module_viewed {
      * Init method.
      */
     protected function init(): void {
-        $this->data['objecttable'] = 'videoplaylist';
+        $this->data['objecttable'] = 'videotimeline';
         $this->data['crud'] = 'r';
         $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
     }
@@ -39,6 +39,6 @@ class course_module_viewed extends \core\event\course_module_viewed {
      * @return array
      */
     public static function get_objectid_mapping(): array {
-        return ['db' => 'videoplaylist', 'restore' => 'videoplaylist'];
+        return ['db' => 'videotimeline', 'restore' => 'videotimeline'];
     }
 }

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\external;
+namespace mod_videotimeline\external;
 
 use context_module;
 use core_external\external_api;
@@ -22,13 +22,13 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use mod_videoplaylist\local\items;
-use mod_videoplaylist\local\progress;
+use mod_videotimeline\local\items;
+use mod_videotimeline\local\progress;
 
 /**
  * Store the parts of a clip the current user has watched.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -81,10 +81,10 @@ class save_segments extends external_api {
             'position' => $position,
             'duration' => $duration,
         ]);
-        $cm = get_coursemodule_from_id('videoplaylist', $params['cmid'], 0, false, MUST_EXIST);
+        $cm = get_coursemodule_from_id('videotimeline', $params['cmid'], 0, false, MUST_EXIST);
         $context = context_module::instance($cm->id);
         self::validate_context($context);
-        require_capability('mod/videoplaylist:view', $context);
+        require_capability('mod/videotimeline:view', $context);
 
         $item = items::get_item($params['itemid'], (int) $cm->instance);
         if (isguestuser() || !isloggedin()) {
@@ -101,7 +101,7 @@ class save_segments extends external_api {
         );
 
         // Completion only changes when this clip crosses the threshold.
-        $threshold = (int) $DB->get_field('videoplaylist', 'completionwatchedpercent', ['id' => $cm->instance]);
+        $threshold = (int) $DB->get_field('videotimeline', 'completionwatchedpercent', ['id' => $cm->instance]);
         $old = $before ? (int) $before->watchedpercent : 0;
         if ($threshold > 0 && $old < $threshold && (int) $record->watchedpercent >= $threshold) {
             $course = get_course($cm->course);

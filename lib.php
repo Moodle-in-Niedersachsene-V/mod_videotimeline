@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Library of functions Moodle calls for mod_videoplaylist.
+ * Library of functions Moodle calls for mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,7 +28,7 @@
  * @param string $feature FEATURE_xx constant.
  * @return mixed True if supported, null if unknown.
  */
-function videoplaylist_supports(string $feature): bool|string|null {
+function videotimeline_supports(string $feature): bool|string|null {
     switch ($feature) {
         case FEATURE_MOD_INTRO:
         case FEATURE_SHOW_DESCRIPTION:
@@ -47,11 +47,11 @@ function videoplaylist_supports(string $feature): bool|string|null {
 }
 
 /**
- * Normalise form data before it is written to the videoplaylist table.
+ * Normalise form data before it is written to the videotimeline table.
  *
  * @param stdClass $data Form data.
  */
-function videoplaylist_prepare_instance_data(stdClass $data): void {
+function videotimeline_prepare_instance_data(stdClass $data): void {
     $data->timemodified = time();
     // A threshold of 0 means that the completion rule is off.
     $data->completionwatchedpercent = !empty($data->completionwatchedenabled)
@@ -59,20 +59,20 @@ function videoplaylist_prepare_instance_data(stdClass $data): void {
 }
 
 /**
- * Add a new video playlist.
+ * Add a new video timeline.
  *
  * @param stdClass $data Form data.
- * @param mod_videoplaylist_mod_form|null $mform The form.
+ * @param mod_videotimeline_mod_form|null $mform The form.
  * @return int New instance id.
  */
-function videoplaylist_add_instance(stdClass $data, $mform = null): int {
+function videotimeline_add_instance(stdClass $data, $mform = null): int {
     global $DB;
-    videoplaylist_prepare_instance_data($data);
+    videotimeline_prepare_instance_data($data);
     $data->timecreated = $data->timemodified;
-    $data->id = $DB->insert_record('videoplaylist', $data);
+    $data->id = $DB->insert_record('videotimeline', $data);
     \core_completion\api::update_completion_date_event(
         $data->coursemodule,
-        'videoplaylist',
+        'videotimeline',
         $data->id,
         $data->completionexpected ?? null
     );
@@ -80,20 +80,20 @@ function videoplaylist_add_instance(stdClass $data, $mform = null): int {
 }
 
 /**
- * Update a video playlist.
+ * Update a video timeline.
  *
  * @param stdClass $data Form data.
- * @param mod_videoplaylist_mod_form|null $mform The form.
+ * @param mod_videotimeline_mod_form|null $mform The form.
  * @return bool
  */
-function videoplaylist_update_instance(stdClass $data, $mform = null): bool {
+function videotimeline_update_instance(stdClass $data, $mform = null): bool {
     global $DB;
-    videoplaylist_prepare_instance_data($data);
+    videotimeline_prepare_instance_data($data);
     $data->id = $data->instance;
-    $DB->update_record('videoplaylist', $data);
+    $DB->update_record('videotimeline', $data);
     \core_completion\api::update_completion_date_event(
         $data->coursemodule,
-        'videoplaylist',
+        'videotimeline',
         $data->id,
         $data->completionexpected ?? null
     );
@@ -101,19 +101,19 @@ function videoplaylist_update_instance(stdClass $data, $mform = null): bool {
 }
 
 /**
- * Delete a video playlist with its clips and the progress of all users.
+ * Delete a video timeline with its clips and the progress of all users.
  *
  * @param int $id Instance id.
  * @return bool
  */
-function videoplaylist_delete_instance(int $id): bool {
+function videotimeline_delete_instance(int $id): bool {
     global $DB;
-    if (!$DB->record_exists('videoplaylist', ['id' => $id])) {
+    if (!$DB->record_exists('videotimeline', ['id' => $id])) {
         return false;
     }
-    $DB->delete_records('videoplaylist_progress', ['videoplaylistid' => $id]);
-    $DB->delete_records('videoplaylist_items', ['videoplaylistid' => $id]);
-    $DB->delete_records('videoplaylist', ['id' => $id]);
+    $DB->delete_records('videotimeline_progress', ['videotimelineid' => $id]);
+    $DB->delete_records('videotimeline_items', ['videotimelineid' => $id]);
+    $DB->delete_records('videotimeline', ['id' => $id]);
     return true;
 }
 
@@ -123,23 +123,23 @@ function videoplaylist_delete_instance(int $id): bool {
  * @param stdClass $coursemodule The course module record.
  * @return cached_cm_info|false
  */
-function videoplaylist_get_coursemodule_info($coursemodule) {
+function videotimeline_get_coursemodule_info($coursemodule) {
     global $DB;
 
     $fields = 'id, name, intro, introformat, completionwatchedpercent';
-    $videoplaylist = $DB->get_record('videoplaylist', ['id' => $coursemodule->instance], $fields);
-    if (!$videoplaylist) {
+    $videotimeline = $DB->get_record('videotimeline', ['id' => $coursemodule->instance], $fields);
+    if (!$videotimeline) {
         return false;
     }
 
     $result = new cached_cm_info();
-    $result->name = $videoplaylist->name;
+    $result->name = $videotimeline->name;
     if ($coursemodule->showdescription) {
-        $result->content = format_module_intro('videoplaylist', $videoplaylist, $coursemodule->id, false);
+        $result->content = format_module_intro('videotimeline', $videotimeline, $coursemodule->id, false);
     }
     if ($coursemodule->completion == COMPLETION_TRACKING_AUTOMATIC) {
         $result->customdata['customcompletionrules'] = [
-            'completionwatched' => (int) $videoplaylist->completionwatchedpercent,
+            'completionwatched' => (int) $videotimeline->completionwatchedpercent,
         ];
     }
     return $result;
@@ -148,21 +148,21 @@ function videoplaylist_get_coursemodule_info($coursemodule) {
 /**
  * Mark the activity as viewed and log the view.
  *
- * @param stdClass $videoplaylist Activity record.
+ * @param stdClass $videotimeline Activity record.
  * @param stdClass $course Course record.
  * @param stdClass|cm_info $cm Course module.
  * @param context_module $context Module context.
  */
-function videoplaylist_view(stdClass $videoplaylist, stdClass $course, $cm, context_module $context): void {
+function videotimeline_view(stdClass $videotimeline, stdClass $course, $cm, context_module $context): void {
     $completion = new completion_info($course);
     $completion->set_module_viewed($cm);
 
-    $event = \mod_videoplaylist\event\course_module_viewed::create([
-        'objectid' => $videoplaylist->id,
+    $event = \mod_videotimeline\event\course_module_viewed::create([
+        'objectid' => $videotimeline->id,
         'context' => $context,
     ]);
     $event->add_record_snapshot('course', $course);
-    $event->add_record_snapshot('videoplaylist', $videoplaylist);
+    $event->add_record_snapshot('videotimeline', $videotimeline);
     $event->trigger();
 }
 
@@ -172,28 +172,28 @@ function videoplaylist_view(stdClass $videoplaylist, stdClass $course, $cm, cont
  * @param settings_navigation $settings The settings navigation.
  * @param navigation_node $node The activity node.
  */
-function videoplaylist_extend_settings_navigation(settings_navigation $settings, navigation_node $node): void {
+function videotimeline_extend_settings_navigation(settings_navigation $settings, navigation_node $node): void {
     $cm = $settings->get_page()->cm;
     if (!$cm) {
         return;
     }
     $context = context_module::instance($cm->id);
-    if (has_capability('mod/videoplaylist:manage', $context)) {
+    if (has_capability('mod/videotimeline:manage', $context)) {
         $node->add(
-            get_string('editclips', 'mod_videoplaylist'),
-            new moodle_url('/mod/videoplaylist/edit.php', ['cmid' => $cm->id]),
+            get_string('editclips', 'mod_videotimeline'),
+            new moodle_url('/mod/videotimeline/edit.php', ['cmid' => $cm->id]),
             navigation_node::TYPE_SETTING,
             null,
-            'mod_videoplaylist_edit'
+            'mod_videotimeline_edit'
         );
     }
-    if (has_capability('mod/videoplaylist:viewreports', $context)) {
+    if (has_capability('mod/videotimeline:viewreports', $context)) {
         $node->add(
-            get_string('report', 'mod_videoplaylist'),
-            new moodle_url('/mod/videoplaylist/report.php', ['cmid' => $cm->id]),
+            get_string('report', 'mod_videotimeline'),
+            new moodle_url('/mod/videotimeline/report.php', ['cmid' => $cm->id]),
             navigation_node::TYPE_SETTING,
             null,
-            'mod_videoplaylist_report'
+            'mod_videotimeline_report'
         );
     }
 }
@@ -203,9 +203,9 @@ function videoplaylist_extend_settings_navigation(settings_navigation $settings,
  *
  * @param MoodleQuickForm $mform The course reset form.
  */
-function videoplaylist_reset_course_form_definition(&$mform): void {
-    $mform->addElement('header', 'videoplaylistheader', get_string('modulenameplural', 'mod_videoplaylist'));
-    $mform->addElement('advcheckbox', 'reset_videoplaylist_progress', get_string('resetprogress', 'mod_videoplaylist'));
+function videotimeline_reset_course_form_definition(&$mform): void {
+    $mform->addElement('header', 'videotimelineheader', get_string('modulenameplural', 'mod_videotimeline'));
+    $mform->addElement('advcheckbox', 'reset_videotimeline_progress', get_string('resetprogress', 'mod_videotimeline'));
 }
 
 /**
@@ -214,8 +214,8 @@ function videoplaylist_reset_course_form_definition(&$mform): void {
  * @param stdClass $course Course record.
  * @return array
  */
-function videoplaylist_reset_course_form_defaults($course): array {
-    return ['reset_videoplaylist_progress' => 1];
+function videotimeline_reset_course_form_defaults($course): array {
+    return ['reset_videotimeline_progress' => 1];
 }
 
 /**
@@ -224,18 +224,18 @@ function videoplaylist_reset_course_form_defaults($course): array {
  * @param stdClass $data Reset form data.
  * @return array Status list.
  */
-function videoplaylist_reset_userdata($data): array {
+function videotimeline_reset_userdata($data): array {
     global $DB;
     $status = [];
-    if (!empty($data->reset_videoplaylist_progress)) {
+    if (!empty($data->reset_videotimeline_progress)) {
         $DB->delete_records_select(
-            'videoplaylist_progress',
-            'videoplaylistid IN (SELECT id FROM {videoplaylist} WHERE course = :courseid)',
+            'videotimeline_progress',
+            'videotimelineid IN (SELECT id FROM {videotimeline} WHERE course = :courseid)',
             ['courseid' => $data->courseid]
         );
         $status[] = [
-            'component' => get_string('modulenameplural', 'mod_videoplaylist'),
-            'item' => get_string('resetprogress', 'mod_videoplaylist'),
+            'component' => get_string('modulenameplural', 'mod_videotimeline'),
+            'item' => get_string('resetprogress', 'mod_videotimeline'),
             'error' => false,
         ];
     }

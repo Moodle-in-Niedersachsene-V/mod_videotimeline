@@ -15,9 +15,9 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template mod_videoplaylist/view
+    @template mod_videotimeline/view
 
-    Player and timeline of a video playlist. The JavaScript (mod_videoplaylist/playlist) loads the
+    Player and timeline of a video timeline activity. The JavaScript (mod_videotimeline/playlist) loads the
     clips into the player region; the configuration is in data-config.
 
     Context variables required for this template:
@@ -32,7 +32,7 @@
 
     Example context (json):
     {
-        "uniqid": "videoplaylist1",
+        "uniqid": "videotimeline1",
         "config": "{}",
         "hasclips": true,
         "clipcount": 2,
@@ -49,56 +49,56 @@
         "reporturl": "#"
     }
 }}
-<div id="{{uniqid}}" class="mod-videoplaylist" data-config="{{config}}">
+<div id="{{uniqid}}" class="mod-videotimeline" data-config="{{config}}">
     {{#canmanage}}
-        <div class="mod-videoplaylist-teacher d-flex flex-wrap gap-2 mb-3">
-            <a class="btn btn-secondary" href="{{editurl}}">{{#str}} editclips, mod_videoplaylist {{/str}}</a>
+        <div class="mod-videotimeline-teacher d-flex flex-wrap gap-2 mb-3">
+            <a class="btn btn-secondary" href="{{editurl}}">{{#str}} editclips, mod_videotimeline {{/str}}</a>
             {{#canviewreports}}
-                <a class="btn btn-secondary" href="{{reporturl}}">{{#str}} report, mod_videoplaylist {{/str}}</a>
+                <a class="btn btn-secondary" href="{{reporturl}}">{{#str}} report, mod_videotimeline {{/str}}</a>
             {{/canviewreports}}
         </div>
     {{/canmanage}}
     {{^canmanage}}
         {{#canviewreports}}
-            <div class="mod-videoplaylist-teacher mb-3">
-                <a class="btn btn-secondary" href="{{reporturl}}">{{#str}} report, mod_videoplaylist {{/str}}</a>
+            <div class="mod-videotimeline-teacher mb-3">
+                <a class="btn btn-secondary" href="{{reporturl}}">{{#str}} report, mod_videotimeline {{/str}}</a>
             </div>
         {{/canviewreports}}
     {{/canmanage}}
 
     {{^hasclips}}
-        <div class="alert alert-info">{{#str}} noclips, mod_videoplaylist {{/str}}</div>
+        <div class="alert alert-info">{{#str}} noclips, mod_videotimeline {{/str}}</div>
     {{/hasclips}}
 
     {{#hasclips}}
-        <h3 class="h5 mod-videoplaylist-cliptitle" data-region="cliptitle" aria-live="polite"></h3>
-        <div class="mod-videoplaylist-stage">
-            <div class="mod-videoplaylist-player" data-region="player"></div>
-            <div class="mod-videoplaylist-pause" data-region="pause" role="region"
-                aria-label="{{#str}} pauselabel, mod_videoplaylist {{/str}}" hidden>
-                <div class="mod-videoplaylist-pausetext" data-region="pausetext"></div>
-                <div class="mod-videoplaylist-pauseactions" data-region="pauseactions" aria-live="polite"></div>
+        <h3 class="h5 mod-videotimeline-cliptitle" data-region="cliptitle" aria-live="polite"></h3>
+        <div class="mod-videotimeline-stage">
+            <div class="mod-videotimeline-player" data-region="player"></div>
+            <div class="mod-videotimeline-pause" data-region="pause" role="region"
+                aria-label="{{#str}} pauselabel, mod_videotimeline {{/str}}" hidden>
+                <div class="mod-videotimeline-pausetext" data-region="pausetext"></div>
+                <div class="mod-videotimeline-pauseactions" data-region="pauseactions" aria-live="polite"></div>
             </div>
         </div>
 
-        <ol class="mod-videoplaylist-timeline list-unstyled" aria-label="{{#str}} timeline, mod_videoplaylist {{/str}}">
+        <ol class="mod-videotimeline-timeline list-unstyled" aria-label="{{#str}} timeline, mod_videotimeline {{/str}}">
             {{#clips}}
-                <li class="mod-videoplaylist-timelineitem" style="flex-grow: {{weight}};">
-                    <button type="button" class="mod-videoplaylist-clip" data-action="playclip" data-index="{{index}}">
-                        <span class="mod-videoplaylist-clipnumber">{{number}}</span>
-                        <span class="mod-videoplaylist-cliplabel">{{{title}}}</span>
-                        {{#durationtext}}<span class="mod-videoplaylist-clipduration">{{durationtext}}</span>{{/durationtext}}
+                <li class="mod-videotimeline-timelineitem" style="flex-grow: {{weight}};">
+                    <button type="button" class="mod-videotimeline-clip" data-action="playclip" data-index="{{index}}">
+                        <span class="mod-videotimeline-clipnumber">{{number}}</span>
+                        <span class="mod-videotimeline-cliplabel">{{{title}}}</span>
+                        {{#durationtext}}<span class="mod-videotimeline-clipduration">{{durationtext}}</span>{{/durationtext}}
                         {{#stop}}
-                            <span class="mod-videoplaylist-stopmarker">{{#pix}} t/pause, core, {{#str}} stopafter, mod_videoplaylist {{/str}} {{/pix}}</span>
+                            <span class="mod-videotimeline-stopmarker">{{#pix}} t/pause, core, {{#str}} stopafter, mod_videotimeline {{/str}} {{/pix}}</span>
                         {{/stop}}
-                        <span class="mod-videoplaylist-clipprogress" aria-hidden="true">
-                            <span class="mod-videoplaylist-clipbar" data-region="clipbar" data-clipid="{{id}}" style="width: {{percent}}%;"></span>
+                        <span class="mod-videotimeline-clipprogress" aria-hidden="true">
+                            <span class="mod-videotimeline-clipbar" data-region="clipbar" data-clipid="{{id}}" style="width: {{percent}}%;"></span>
                         </span>
-                        {{#tracking}}<span class="visually-hidden">{{#str}} watchedpercent, mod_videoplaylist, {{percent}} {{/str}}</span>{{/tracking}}
+                        {{#tracking}}<span class="visually-hidden">{{#str}} watchedpercent, mod_videotimeline, {{percent}} {{/str}}</span>{{/tracking}}
                     </button>
                 </li>
             {{/clips}}
         </ol>
-        {{#tracking}}<p class="mod-videoplaylist-summary text-muted" data-region="summary"></p>{{/tracking}}
+        {{#tracking}}<p class="mod-videotimeline-summary text-muted" data-region="summary"></p>{{/tracking}}
     {{/hasclips}}
 </div>

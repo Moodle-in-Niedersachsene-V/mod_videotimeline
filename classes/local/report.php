@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\local;
+namespace mod_videotimeline\local;
 
 use context_module;
 use stdClass;
@@ -24,7 +24,7 @@ use stdClass;
  *
  * Learners are the users with active enrolment who may view the activity but not its report.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,17 +35,17 @@ class report {
     /**
      * Data for the report template.
      *
-     * @param stdClass $videoplaylist Activity record.
+     * @param stdClass $videotimeline Activity record.
      * @param stdClass|\cm_info $cm Course module.
      * @param context_module $context Activity context.
      * @param int $groupid Selected group, 0 = all.
      * @return array
      */
-    public static function build(stdClass $videoplaylist, $cm, context_module $context, int $groupid): array {
+    public static function build(stdClass $videotimeline, $cm, context_module $context, int $groupid): array {
         global $DB;
 
-        $threshold = (int) $videoplaylist->completionwatchedpercent ?: self::DEFAULT_THRESHOLD;
-        $items = items::get_items((int) $videoplaylist->id);
+        $threshold = (int) $videotimeline->completionwatchedpercent ?: self::DEFAULT_THRESHOLD;
+        $items = items::get_items((int) $videotimeline->id);
 
         $clips = [];
         $number = 0;
@@ -57,9 +57,9 @@ class report {
             ];
         }
 
-        $users = get_enrolled_users($context, 'mod/videoplaylist:view', $groupid, 'u.*', 'u.lastname, u.firstname', 0, 0, true);
+        $users = get_enrolled_users($context, 'mod/videotimeline:view', $groupid, 'u.*', 'u.lastname, u.firstname', 0, 0, true);
         $percents = [];
-        $recordset = $DB->get_recordset('videoplaylist_progress', ['videoplaylistid' => $videoplaylist->id]);
+        $recordset = $DB->get_recordset('videotimeline_progress', ['videotimelineid' => $videotimeline->id]);
         foreach ($recordset as $record) {
             $percents[(int) $record->userid][(int) $record->itemid] = (int) $record->watchedpercent;
         }
@@ -67,7 +67,7 @@ class report {
 
         $rows = [];
         foreach ($users as $user) {
-            if (has_capability('mod/videoplaylist:viewreports', $context, $user)) {
+            if (has_capability('mod/videotimeline:viewreports', $context, $user)) {
                 continue;
             }
             $cells = [];

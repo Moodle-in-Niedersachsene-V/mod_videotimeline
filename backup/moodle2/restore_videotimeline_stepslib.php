@@ -15,23 +15,23 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Restore structure of mod_videoplaylist.
+ * Restore structure of mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
- * Restore structure of a video playlist.
+ * Restore structure of a video timeline.
  *
  * The inserts below run inside Moodle's restore process, not in a request a user sends, so no sesskey applies.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class restore_videoplaylist_activity_structure_step extends restore_activity_structure_step {
+class restore_videotimeline_activity_structure_step extends restore_activity_structure_step {
     /**
      * Paths of the elements to restore.
      *
@@ -39,12 +39,12 @@ class restore_videoplaylist_activity_structure_step extends restore_activity_str
      */
     protected function define_structure() {
         $paths = [];
-        $paths[] = new restore_path_element('videoplaylist', '/activity/videoplaylist');
-        $paths[] = new restore_path_element('videoplaylist_item', '/activity/videoplaylist/items/item');
+        $paths[] = new restore_path_element('videotimeline', '/activity/videotimeline');
+        $paths[] = new restore_path_element('videotimeline_item', '/activity/videotimeline/items/item');
         if ($this->get_setting_value('userinfo')) {
             $paths[] = new restore_path_element(
-                'videoplaylist_progress',
-                '/activity/videoplaylist/items/item/progresses/progress'
+                'videotimeline_progress',
+                '/activity/videotimeline/items/item/progresses/progress'
             );
         }
         return $this->prepare_activity_structure($paths);
@@ -55,12 +55,12 @@ class restore_videoplaylist_activity_structure_step extends restore_activity_str
      *
      * @param array $data Data from the backup.
      */
-    protected function process_videoplaylist($data): void {
+    protected function process_videotimeline($data): void {
         global $DB;
         $data = (object) $data;
         $data->course = $this->get_courseid();
         // phpcs:ignore moodle.Commenting.InlineComment
-        $newitemid = $DB->insert_record('videoplaylist', $data); // nosemgrep: moodle-fehlender-sesskey
+        $newitemid = $DB->insert_record('videotimeline', $data); // nosemgrep: moodle-fehlender-sesskey
         $this->apply_activity_instance($newitemid);
     }
 
@@ -69,14 +69,14 @@ class restore_videoplaylist_activity_structure_step extends restore_activity_str
      *
      * @param array $data Data from the backup.
      */
-    protected function process_videoplaylist_item($data): void {
+    protected function process_videotimeline_item($data): void {
         global $DB;
         $data = (object) $data;
         $oldid = $data->id;
-        $data->videoplaylistid = $this->get_new_parentid('videoplaylist');
+        $data->videotimelineid = $this->get_new_parentid('videotimeline');
         // phpcs:ignore moodle.Commenting.InlineComment
-        $newitemid = $DB->insert_record('videoplaylist_items', $data); // nosemgrep: moodle-fehlender-sesskey
-        $this->set_mapping('videoplaylist_item', $oldid, $newitemid);
+        $newitemid = $DB->insert_record('videotimeline_items', $data); // nosemgrep: moodle-fehlender-sesskey
+        $this->set_mapping('videotimeline_item', $oldid, $newitemid);
     }
 
     /**
@@ -84,23 +84,23 @@ class restore_videoplaylist_activity_structure_step extends restore_activity_str
      *
      * @param array $data Data from the backup.
      */
-    protected function process_videoplaylist_progress($data): void {
+    protected function process_videotimeline_progress($data): void {
         global $DB;
         $data = (object) $data;
-        $data->videoplaylistid = $this->get_new_parentid('videoplaylist');
-        $data->itemid = $this->get_new_parentid('videoplaylist_item');
+        $data->videotimelineid = $this->get_new_parentid('videotimeline');
+        $data->itemid = $this->get_new_parentid('videotimeline_item');
         $data->userid = $this->get_mappingid('user', $data->userid);
         if (!$data->userid) {
             return;
         }
         // phpcs:ignore moodle.Commenting.InlineComment
-        $DB->insert_record('videoplaylist_progress', $data); // nosemgrep: moodle-fehlender-sesskey
+        $DB->insert_record('videotimeline_progress', $data); // nosemgrep: moodle-fehlender-sesskey
     }
 
     /**
      * Restore the files of the description.
      */
     protected function after_execute(): void {
-        $this->add_related_files('mod_videoplaylist', 'intro', null);
+        $this->add_related_files('mod_videotimeline', 'intro', null);
     }
 }

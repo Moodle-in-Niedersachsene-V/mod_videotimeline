@@ -1,5 +1,5 @@
 /* Player stage: 16:9 frame with the text panel on top of it after a clip. */
-.path-mod-videoplaylist .mod-videoplaylist-stage {
+.path-mod-videotimeline .mod-videotimeline-stage {
     position: relative;
     width: 100%;
     max-width: 960px;
@@ -9,18 +9,18 @@
     overflow: hidden;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-player,
-.path-mod-videoplaylist .mod-videoplaylist-frame {
+.path-mod-videotimeline .mod-videotimeline-player,
+.path-mod-videotimeline .mod-videotimeline-frame {
     width: 100%;
     height: 100%;
     border: 0;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-notice {
+.path-mod-videotimeline .mod-videotimeline-notice {
     margin: 1rem;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-pause {
+.path-mod-videotimeline .mod-videotimeline-pause {
     position: absolute;
     inset: 0;
     display: flex;
@@ -34,17 +34,17 @@
     text-align: center;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-pause[hidden] {
+.path-mod-videotimeline .mod-videotimeline-pause[hidden] {
     display: none;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-pausetext {
+.path-mod-videotimeline .mod-videotimeline-pausetext {
     max-width: 40rem;
     text-align: left;
 }
 
 /* Timeline: the clips side by side, width by length. */
-.path-mod-videoplaylist .mod-videoplaylist-timeline {
+.path-mod-videotimeline .mod-videotimeline-timeline {
     display: flex;
     gap: 4px;
     max-width: 960px;
@@ -53,12 +53,12 @@
     overflow-x: auto;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-timelineitem {
+.path-mod-videotimeline .mod-videotimeline-timelineitem {
     flex-basis: 0;
     min-width: 7rem;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-clip {
+.path-mod-videotimeline .mod-videotimeline-clip {
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -74,22 +74,22 @@
     font-size: 0.875rem;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-clip:hover,
-.path-mod-videoplaylist .mod-videoplaylist-clip:focus {
+.path-mod-videotimeline .mod-videotimeline-clip:hover,
+.path-mod-videotimeline .mod-videotimeline-clip:focus {
     background: #e9ecef;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-clip.mod-videoplaylist-current {
+.path-mod-videotimeline .mod-videotimeline-clip.mod-videotimeline-current {
     border-color: #0f6cbf;
     box-shadow: inset 0 0 0 2px #0f6cbf;
     background: #e7f1fa;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-clipnumber {
+.path-mod-videotimeline .mod-videotimeline-clipnumber {
     font-weight: bold;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-cliplabel {
+.path-mod-videotimeline .mod-videotimeline-cliplabel {
     flex: 1 1 auto;
     min-width: 0;
     overflow: hidden;
@@ -97,11 +97,11 @@
     white-space: nowrap;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-clipduration {
+.path-mod-videotimeline .mod-videotimeline-clipduration {
     color: #6a737b;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-clipprogress {
+.path-mod-videotimeline .mod-videotimeline-clipprogress {
     position: absolute;
     left: 0;
     right: 0;
@@ -110,24 +110,24 @@
     background: #dee2e6;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-clipbar {
+.path-mod-videotimeline .mod-videotimeline-clipbar {
     display: block;
     height: 100%;
     background: #357a32;
 }
 
 /* Timeline editor: cards side by side. */
-.path-mod-videoplaylist .mod-videoplaylist-edittimeline {
+.path-mod-videotimeline .mod-videotimeline-edittimeline {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     padding: 0;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-editclip {
+.path-mod-videotimeline .mod-videotimeline-editclip {
     width: 14rem;
 }
 
-.path-mod-videoplaylist .mod-videoplaylist-draghandle {
+.path-mod-videotimeline .mod-videotimeline-draghandle {
     cursor: move;
 }

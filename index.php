@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * List of all video playlists in a course.
+ * List of all video timelines in a course.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,15 +27,15 @@ require_once(__DIR__ . '/../../config.php');
 $id = required_param('id', PARAM_INT);
 $course = get_course($id);
 
-$PAGE->set_url('/mod/videoplaylist/index.php', ['id' => $course->id]);
+$PAGE->set_url('/mod/videotimeline/index.php', ['id' => $course->id]);
 require_login($course);
 $coursecontext = context_course::instance($course->id);
 
-$event = \mod_videoplaylist\event\course_module_instance_list_viewed::create(['context' => $coursecontext]);
+$event = \mod_videotimeline\event\course_module_instance_list_viewed::create(['context' => $coursecontext]);
 $event->add_record_snapshot('course', $course);
 $event->trigger();
 
-$modulenameplural = get_string('modulenameplural', 'mod_videoplaylist');
+$modulenameplural = get_string('modulenameplural', 'mod_videotimeline');
 $PAGE->set_title($modulenameplural);
 $PAGE->set_heading(format_string($course->fullname));
 $PAGE->navbar->add($modulenameplural);
@@ -45,9 +45,9 @@ echo $OUTPUT->heading($modulenameplural);
 
 $table = new html_table();
 $table->head = [get_string('name')];
-foreach (get_all_instances_in_course('videoplaylist', $course) as $instance) {
+foreach (get_all_instances_in_course('videotimeline', $course) as $instance) {
     $link = html_writer::link(
-        new moodle_url('/mod/videoplaylist/view.php', ['id' => $instance->coursemodule]),
+        new moodle_url('/mod/videotimeline/view.php', ['id' => $instance->coursemodule]),
         format_string($instance->name, true, ['context' => context_module::instance($instance->coursemodule)]),
         $instance->visible ? [] : ['class' => 'dimmed']
     );

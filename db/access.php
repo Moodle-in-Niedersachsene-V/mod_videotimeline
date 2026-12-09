@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Capability definitions for mod_videoplaylist.
+ * Capability definitions for mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,10 +26,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
 
-    // Add a video playlist to a course. The archetypes are set; the rule only misses them because of clonepermissionsfrom.
+    // Add a video timeline to a course. The archetypes are set; the rule only misses them because of clonepermissionsfrom.
     // phpcs:ignore moodle.Commenting.InlineComment
     // nosemgrep: moodle-capability-ohne-archetypes
-    'mod/videoplaylist:addinstance' => [
+    'mod/videotimeline:addinstance' => [
         'riskbitmask' => RISK_XSS,
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSE,
@@ -41,7 +41,7 @@ $capabilities = [
     ],
 
     // Watch the clips. The watched parts are recorded for logged in users (not for guests).
-    'mod/videoplaylist:view' => [
+    'mod/videotimeline:view' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [
@@ -54,7 +54,7 @@ $capabilities = [
     ],
 
     // Add, change, sort and delete clips on the timeline.
-    'mod/videoplaylist:manage' => [
+    'mod/videotimeline:manage' => [
         'riskbitmask' => RISK_XSS,
         'captype' => 'write',
         'contextlevel' => CONTEXT_MODULE,
@@ -65,7 +65,7 @@ $capabilities = [
     ],
 
     // See how far each learner watched the clips.
-    'mod/videoplaylist:viewreports' => [
+    'mod/videotimeline:viewreports' => [
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,

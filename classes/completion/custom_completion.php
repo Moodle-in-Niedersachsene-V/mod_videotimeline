@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\completion;
+namespace mod_videotimeline\completion;
 
 use core_completion\activity_custom_completion;
-use mod_videoplaylist\local\progress;
+use mod_videotimeline\local\progress;
 
 /**
- * Completion rule of mod_videoplaylist: every clip watched to a share.
+ * Completion rule of mod_videotimeline: every clip watched to a share.
  *
- * The threshold comes from the course module cache (videoplaylist_get_coursemodule_info()).
+ * The threshold comes from the course module cache (videotimeline_get_coursemodule_info()).
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -61,7 +61,7 @@ class custom_completion extends activity_custom_completion {
         return [
             'completionwatched' => get_string(
                 'completionwatched_desc',
-                'mod_videoplaylist',
+                'mod_videotimeline',
                 (int) ($rules['completionwatched'] ?? 0)
             ),
         ];

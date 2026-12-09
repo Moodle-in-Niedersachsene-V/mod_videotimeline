@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template mod_videoplaylist/report
+    @template mod_videotimeline/report
 
     Watched share of every clip per learner.
 
@@ -36,14 +36,14 @@
         ]
     }
 }}
-<div class="mod-videoplaylist-report">
-    <p class="text-muted">{{#str}} reportintro, mod_videoplaylist, {{threshold}} {{/str}}</p>
+<div class="mod-videotimeline-report">
+    <p class="text-muted">{{#str}} reportintro, mod_videotimeline, {{threshold}} {{/str}}</p>
     {{^hasclips}}
-        <div class="alert alert-info">{{#str}} noclipsyet, mod_videoplaylist {{/str}}</div>
+        <div class="alert alert-info">{{#str}} noclipsyet, mod_videotimeline {{/str}}</div>
     {{/hasclips}}
     {{#hasclips}}
         {{^hasrows}}
-            <div class="alert alert-info">{{#str}} nolearners, mod_videoplaylist {{/str}}</div>
+            <div class="alert alert-info">{{#str}} nolearners, mod_videotimeline {{/str}}</div>
         {{/hasrows}}
         {{#hasrows}}
             <div class="table-responsive">
@@ -54,7 +54,7 @@
                             {{#clips}}
                                 <th scope="col" class="text-center">{{number}}. {{{title}}}</th>
                             {{/clips}}
-                            <th scope="col" class="text-center">{{#str}} clipswatched, mod_videoplaylist {{/str}}</th>
+                            <th scope="col" class="text-center">{{#str}} clipswatched, mod_videotimeline {{/str}}</th>
                         </tr>
                     </thead>
                     <tbody>

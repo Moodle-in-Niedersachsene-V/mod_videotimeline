@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\event;
+namespace mod_videotimeline\event;
 
 /**
- * The clips of a video playlist were put in a new order.
+ * The clips of a video timeline were put in a new order.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,7 +28,7 @@ class items_reordered extends \core\event\base {
      * Init method.
      */
     protected function init(): void {
-        $this->data['objecttable'] = 'videoplaylist';
+        $this->data['objecttable'] = 'videotimeline';
         $this->data['crud'] = 'u';
         $this->data['edulevel'] = self::LEVEL_TEACHING;
     }
@@ -39,7 +39,7 @@ class items_reordered extends \core\event\base {
      * @return string
      */
     public static function get_name(): string {
-        return get_string('eventitemsreordered', 'mod_videoplaylist');
+        return get_string('eventitemsreordered', 'mod_videotimeline');
     }
 
     /**
@@ -49,7 +49,7 @@ class items_reordered extends \core\event\base {
      */
     public function get_description(): string {
         return "The user with id '$this->userid' changed the order of the clips " .
-            "in the video playlist with course module id '$this->contextinstanceid'.";
+            "in the video timeline with course module id '$this->contextinstanceid'.";
     }
 
     /**
@@ -58,7 +58,7 @@ class items_reordered extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url(): \moodle_url {
-        return new \moodle_url('/mod/videoplaylist/edit.php', ['cmid' => $this->contextinstanceid]);
+        return new \moodle_url('/mod/videotimeline/edit.php', ['cmid' => $this->contextinstanceid]);
     }
 
     /**
@@ -67,6 +67,6 @@ class items_reordered extends \core\event\base {
      * @return array
      */
     public static function get_objectid_mapping(): array {
-        return ['db' => 'videoplaylist', 'restore' => 'videoplaylist'];
+        return ['db' => 'videotimeline', 'restore' => 'videotimeline'];
     }
 }

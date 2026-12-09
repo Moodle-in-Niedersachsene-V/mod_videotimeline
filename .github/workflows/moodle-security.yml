@@ -2,7 +2,7 @@
 # GitHub Actions Workflow fuer die Sicherheitspruefung von Moodle-Plugins
 # Moodle in Niedersachsen e. V.
 #
-# Plugin: mod_videoplaylist
+# Plugin: mod_videotimeline
 # Ablage: .github/workflows/moodle-security.yml
 #
 # Fuehrt Semgrep mit dem Moodle-spezifischen Regelsatz aus.

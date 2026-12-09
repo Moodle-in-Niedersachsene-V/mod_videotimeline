@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\local;
+namespace mod_videotimeline\local;
 
 /**
  * PeerTube videos: reading addresses, allowed instances, video information and the embed address.
@@ -22,7 +22,7 @@ namespace mod_videoplaylist\local;
  * Follows mod_videolearn (same rules for addresses and allowed instances), so that both activities
  * accept the same videos from repository_peertubeoauth.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -82,7 +82,7 @@ class peertube {
      * @return string[] List of origins like "https://tube.example.org".
      */
     public static function get_allowed_origins(): array {
-        $setting = (string) get_config('mod_videoplaylist', 'peertubehosts');
+        $setting = (string) get_config('mod_videotimeline', 'peertubehosts');
         if (trim($setting) === '') {
             $setting = (string) get_config('peertubeoauth', 'instanceurl');
         }
@@ -138,7 +138,7 @@ class peertube {
             'warningTitle' => 0,
             'peertubeLink' => 0,
             'autoplay' => 0,
-            'p2p' => get_config('mod_videoplaylist', 'peertubep2p') ? 1 : 0,
+            'p2p' => get_config('mod_videotimeline', 'peertubep2p') ? 1 : 0,
         ];
         return $origin . '/videos/embed/' . rawurlencode($id) . '?' . http_build_query($params, '', '&');
     }

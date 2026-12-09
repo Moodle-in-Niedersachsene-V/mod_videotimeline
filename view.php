@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Plays the clips of a video playlist one after another.
+ * Plays the clips of a video timeline one after another.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,30 +25,30 @@
 require_once(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
 
-use mod_videoplaylist\local\items;
-use mod_videoplaylist\local\progress;
+use mod_videotimeline\local\items;
+use mod_videotimeline\local\progress;
 
 $id = required_param('id', PARAM_INT);
 
-$cm = get_coursemodule_from_id('videoplaylist', $id, 0, false, MUST_EXIST);
+$cm = get_coursemodule_from_id('videotimeline', $id, 0, false, MUST_EXIST);
 $course = get_course($cm->course);
-$videoplaylist = $DB->get_record('videoplaylist', ['id' => $cm->instance], '*', MUST_EXIST);
+$videotimeline = $DB->get_record('videotimeline', ['id' => $cm->instance], '*', MUST_EXIST);
 
-$PAGE->set_url('/mod/videoplaylist/view.php', ['id' => $cm->id]);
+$PAGE->set_url('/mod/videotimeline/view.php', ['id' => $cm->id]);
 require_login($course, true, $cm);
 $context = context_module::instance($cm->id);
-require_capability('mod/videoplaylist:view', $context);
+require_capability('mod/videotimeline:view', $context);
 
-videoplaylist_view($videoplaylist, $course, $cm, $context);
+videotimeline_view($videotimeline, $course, $cm, $context);
 
-$PAGE->set_title(format_string($videoplaylist->name));
+$PAGE->set_title(format_string($videotimeline->name));
 $PAGE->set_heading(format_string($course->fullname));
-$PAGE->set_activity_record($videoplaylist);
+$PAGE->set_activity_record($videotimeline);
 
 $tracking = isloggedin() && !isguestuser();
-$clips = items::export_for_player(items::get_items((int) $videoplaylist->id), $context);
-$progressdata = $tracking ? progress::export((int) $videoplaylist->id, (int) $USER->id) : [];
-$threshold = (int) $videoplaylist->completionwatchedpercent;
+$clips = items::export_for_player(items::get_items((int) $videotimeline->id), $context);
+$progressdata = $tracking ? progress::export((int) $videotimeline->id, (int) $USER->id) : [];
+$threshold = (int) $videotimeline->completionwatchedpercent;
 
 foreach ($clips as $index => $clip) {
     $clips[$index]['percent'] = $progressdata[$clip['id']]['percent'] ?? 0;
@@ -75,23 +75,23 @@ $playerconfig = [
     'progress' => (object) $progressdata,
 ];
 
-$canmanage = has_capability('mod/videoplaylist:manage', $context);
+$canmanage = has_capability('mod/videotimeline:manage', $context);
 $templatedata = [
-    'uniqid' => html_writer::random_id('videoplaylist'),
+    'uniqid' => html_writer::random_id('videotimeline'),
     'config' => json_encode($playerconfig),
     'hasclips' => !empty($clips),
     'clips' => $clips,
     'clipcount' => count($clips),
     'tracking' => $tracking,
     'canmanage' => $canmanage,
-    'editurl' => (new moodle_url('/mod/videoplaylist/edit.php', ['cmid' => $cm->id]))->out(false),
-    'canviewreports' => has_capability('mod/videoplaylist:viewreports', $context),
-    'reporturl' => (new moodle_url('/mod/videoplaylist/report.php', ['cmid' => $cm->id]))->out(false),
+    'editurl' => (new moodle_url('/mod/videotimeline/edit.php', ['cmid' => $cm->id]))->out(false),
+    'canviewreports' => has_capability('mod/videotimeline:viewreports', $context),
+    'reporturl' => (new moodle_url('/mod/videotimeline/report.php', ['cmid' => $cm->id]))->out(false),
 ];
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('mod_videoplaylist/view', $templatedata);
+echo $OUTPUT->render_from_template('mod_videotimeline/view', $templatedata);
 if ($clips) {
-    $PAGE->requires->js_call_amd('mod_videoplaylist/playlist', 'init', [$templatedata['uniqid']]);
+    $PAGE->requires->js_call_amd('mod_videotimeline/playlist', 'init', [$templatedata['uniqid']]);
 }
 echo $OUTPUT->footer();

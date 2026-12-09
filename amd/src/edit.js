@@ -16,7 +16,7 @@
 /**
  * Sort the clips on the timeline by drag and drop (or with the keyboard through Moodle's move dialog).
  *
- * @module     mod_videoplaylist/edit
+ * @module     mod_videotimeline/edit
  * @copyright  2026 Moodle in Niedersachsen e. V.
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -58,7 +58,7 @@ export const init = (listid, cmid) => {
         const itemids = Array.from(list.querySelectorAll('[data-itemid]')).map((element) => Number(element.dataset.itemid));
         renumber(list);
         Ajax.call([{
-            methodname: 'mod_videoplaylist_reorder_items',
+            methodname: 'mod_videotimeline_reorder_items',
             args: {cmid: cmid, itemids: itemids},
         }])[0].then((result) => result).catch(Notification.exception);
     });

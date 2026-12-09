@@ -14,20 +14,20 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Plays the clips of a video playlist one after another.
+ * Plays the clips of a video timeline one after another.
  *
  * One clip is loaded at a time. When a clip ends, the next one starts, or playback stops and the
  * text of the clip is shown with a button to go on, as the teacher chose for each clip. The timeline
  * below the player shows every clip with its watched share; a click on a clip plays it.
  *
- * @module     mod_videoplaylist/playlist
+ * @module     mod_videotimeline/playlist
  * @copyright  2026 Moodle in Niedersachsen e. V.
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 import {getString} from 'core/str';
-import PeerTubePlayer from 'mod_videoplaylist/player';
-import ProgressTracker from 'mod_videoplaylist/progress';
+import PeerTubePlayer from 'mod_videotimeline/player';
+import ProgressTracker from 'mod_videotimeline/progress';
 
 /** A resume position closer than this to the start or the end is ignored (s). */
 const RESUME_MARGIN = 5;
@@ -211,11 +211,11 @@ class Playlist {
         const key = nextclip ? 'nextclip' : 'finished';
         const label = nextclip ? 'playnext' : 'restart';
         Promise.all([
-            getString(key, 'mod_videoplaylist', nextclip ? nextclip.title : ''),
-            getString(label, 'mod_videoplaylist', nextclip ? nextclip.title : ''),
+            getString(key, 'mod_videotimeline', nextclip ? nextclip.title : ''),
+            getString(label, 'mod_videotimeline', nextclip ? nextclip.title : ''),
         ]).then(([message, buttonlabel]) => {
             const status = document.createElement('p');
-            status.className = 'mod-videoplaylist-pausestatus';
+            status.className = 'mod-videotimeline-pausestatus';
             status.textContent = message;
             const button = document.createElement('button');
             button.type = 'button';
@@ -243,9 +243,9 @@ class Playlist {
      * @param {string} key Language string.
      */
     showMessage(key) {
-        getString(key, 'mod_videoplaylist').then((message) => {
+        getString(key, 'mod_videotimeline').then((message) => {
             const notice = document.createElement('div');
-            notice.className = 'alert alert-warning mod-videoplaylist-notice';
+            notice.className = 'alert alert-warning mod-videotimeline-notice';
             notice.textContent = message;
             this.stage.textContent = '';
             this.stage.appendChild(notice);
@@ -259,7 +259,7 @@ class Playlist {
     markCurrent() {
         this.root.querySelectorAll('[data-action="playclip"]').forEach((button) => {
             const current = Number(button.dataset.index) === this.index;
-            button.classList.toggle('mod-videoplaylist-current', current);
+            button.classList.toggle('mod-videotimeline-current', current);
             if (current) {
                 button.setAttribute('aria-current', 'true');
             } else {
@@ -293,7 +293,7 @@ class Playlist {
             return;
         }
         const done = this.clips.filter((clip) => this.percentOf(clip) >= this.config.threshold).length;
-        getString('summary', 'mod_videoplaylist', {done: done, total: this.clips.length}).then((text) => {
+        getString('summary', 'mod_videotimeline', {done: done, total: this.clips.length}).then((text) => {
             this.summaryRegion.textContent = text;
             return text;
         }).catch(() => null);

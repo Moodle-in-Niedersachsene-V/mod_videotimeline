@@ -15,21 +15,21 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Backup structure of mod_videoplaylist.
+ * Backup structure of mod_videotimeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
- * Backup structure of a video playlist.
+ * Backup structure of a video timeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class backup_videoplaylist_activity_structure_step extends backup_activity_structure_step {
+class backup_videotimeline_activity_structure_step extends backup_activity_structure_step {
     /**
      * Define the structure: activity, clips and (with user data) the progress per clip.
      *
@@ -38,7 +38,7 @@ class backup_videoplaylist_activity_structure_step extends backup_activity_struc
     protected function define_structure() {
         $userinfo = $this->get_setting_value('userinfo');
 
-        $videoplaylist = new backup_nested_element('videoplaylist', ['id'], [
+        $videotimeline = new backup_nested_element('videotimeline', ['id'], [
             'name', 'intro', 'introformat', 'completionwatchedpercent', 'timecreated', 'timemodified',
         ]);
         $items = new backup_nested_element('items');
@@ -51,20 +51,20 @@ class backup_videoplaylist_activity_structure_step extends backup_activity_struc
             'userid', 'duration', 'bucketsize', 'watchmap', 'watchedpercent', 'lastposition', 'timecreated', 'timemodified',
         ]);
 
-        $videoplaylist->add_child($items);
+        $videotimeline->add_child($items);
         $items->add_child($item);
         $item->add_child($progresses);
         $progresses->add_child($progress);
 
-        $videoplaylist->set_source_table('videoplaylist', ['id' => backup::VAR_ACTIVITYID]);
-        $item->set_source_table('videoplaylist_items', ['videoplaylistid' => backup::VAR_PARENTID], 'sortorder ASC');
+        $videotimeline->set_source_table('videotimeline', ['id' => backup::VAR_ACTIVITYID]);
+        $item->set_source_table('videotimeline_items', ['videotimelineid' => backup::VAR_PARENTID], 'sortorder ASC');
         if ($userinfo) {
-            $progress->set_source_table('videoplaylist_progress', ['itemid' => backup::VAR_PARENTID]);
+            $progress->set_source_table('videotimeline_progress', ['itemid' => backup::VAR_PARENTID]);
         }
         $progress->annotate_ids('user', 'userid');
 
-        $videoplaylist->annotate_files('mod_videoplaylist', 'intro', null);
+        $videotimeline->annotate_files('mod_videotimeline', 'intro', null);
 
-        return $this->prepare_activity_structure($videoplaylist);
+        return $this->prepare_activity_structure($videotimeline);
     }
 }

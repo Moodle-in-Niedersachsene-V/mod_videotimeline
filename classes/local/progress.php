@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\local;
+namespace mod_videotimeline\local;
 
 use stdClass;
 
@@ -26,7 +26,7 @@ use stdClass;
  * that really played; the server accepts at most MAX_RATE times the time since the previous report
  * plus a tolerance. Jumping forward therefore never counts as watching.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -55,22 +55,22 @@ class progress {
      */
     public static function get(int $itemid, int $userid): ?stdClass {
         global $DB;
-        $record = $DB->get_record('videoplaylist_progress', ['itemid' => $itemid, 'userid' => $userid]);
+        $record = $DB->get_record('videotimeline_progress', ['itemid' => $itemid, 'userid' => $userid]);
         return $record ?: null;
     }
 
     /**
      * Watched share per clip of one user.
      *
-     * @param int $videoplaylistid Activity id.
+     * @param int $videotimelineid Activity id.
      * @param int $userid User id.
      * @return int[] Percent indexed by clip id (clips without progress are missing).
      */
-    public static function get_percents(int $videoplaylistid, int $userid): array {
+    public static function get_percents(int $videotimelineid, int $userid): array {
         global $DB;
         return array_map('intval', $DB->get_records_menu(
-            'videoplaylist_progress',
-            ['videoplaylistid' => $videoplaylistid, 'userid' => $userid],
+            'videotimeline_progress',
+            ['videotimelineid' => $videotimelineid, 'userid' => $userid],
             '',
             'itemid, watchedpercent'
         ));
@@ -81,17 +81,17 @@ class progress {
      *
      * An activity without clips is never complete.
      *
-     * @param int $videoplaylistid Activity id.
+     * @param int $videotimelineid Activity id.
      * @param int $userid User id.
      * @param int $threshold Required share per clip in percent.
      * @return bool
      */
-    public static function all_watched(int $videoplaylistid, int $userid, int $threshold): bool {
-        $itemids = array_keys(items::get_items($videoplaylistid));
+    public static function all_watched(int $videotimelineid, int $userid, int $threshold): bool {
+        $itemids = array_keys(items::get_items($videotimelineid));
         if (!$itemids) {
             return false;
         }
-        $percents = self::get_percents($videoplaylistid, $userid);
+        $percents = self::get_percents($videotimelineid, $userid);
         foreach ($itemids as $itemid) {
             if (($percents[$itemid] ?? 0) < $threshold) {
                 return false;
@@ -283,7 +283,7 @@ class progress {
         $counts = self::apply_segments($record ? self::decode($record->watchmap) : [], $segments, $duration);
 
         $data = $record ?: (object) [
-            'videoplaylistid' => $item->videoplaylistid,
+            'videotimelineid' => $item->videotimelineid,
             'itemid' => $item->id,
             'userid' => $userid,
             'timecreated' => $now,
@@ -295,9 +295,9 @@ class progress {
         $data->lastposition = round(min(max(0.0, $position), $duration > 0 ? $duration : $position), 2);
         $data->timemodified = $now;
         if ($record) {
-            $DB->update_record('videoplaylist_progress', $data);
+            $DB->update_record('videotimeline_progress', $data);
         } else {
-            $data->id = $DB->insert_record('videoplaylist_progress', $data);
+            $data->id = $DB->insert_record('videotimeline_progress', $data);
         }
         return $data;
     }
@@ -305,15 +305,15 @@ class progress {
     /**
      * Progress of a user for the player: per clip the watched ranges, the share and the last position.
      *
-     * @param int $videoplaylistid Activity id.
+     * @param int $videotimelineid Activity id.
      * @param int $userid User id.
      * @return array Indexed by clip id: ['ranges', 'percent', 'position'].
      */
-    public static function export(int $videoplaylistid, int $userid): array {
+    public static function export(int $videotimelineid, int $userid): array {
         global $DB;
         $records = $DB->get_records(
-            'videoplaylist_progress',
-            ['videoplaylistid' => $videoplaylistid, 'userid' => $userid]
+            'videotimeline_progress',
+            ['videotimelineid' => $videotimelineid, 'userid' => $userid]
         );
         $result = [];
         foreach ($records as $record) {

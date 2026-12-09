@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\external;
+namespace mod_videotimeline\external;
 
 use context_module;
 use core_external\external_api;
@@ -22,12 +22,12 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use mod_videoplaylist\local\items;
+use mod_videotimeline\local\items;
 
 /**
  * Store the order of the clips after drag and drop on the timeline.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -57,13 +57,13 @@ class reorder_items extends external_api {
     public static function execute(int $cmid, array $itemids): array {
         global $DB;
         $params = self::validate_parameters(self::execute_parameters(), ['cmid' => $cmid, 'itemids' => $itemids]);
-        $cm = get_coursemodule_from_id('videoplaylist', $params['cmid'], 0, false, MUST_EXIST);
+        $cm = get_coursemodule_from_id('videotimeline', $params['cmid'], 0, false, MUST_EXIST);
         $context = context_module::instance($cm->id);
         self::validate_context($context);
-        require_capability('mod/videoplaylist:manage', $context);
+        require_capability('mod/videotimeline:manage', $context);
 
-        $videoplaylist = $DB->get_record('videoplaylist', ['id' => $cm->instance], '*', MUST_EXIST);
-        items::reorder($videoplaylist, $params['itemids'], $context);
+        $videotimeline = $DB->get_record('videotimeline', ['id' => $cm->instance], '*', MUST_EXIST);
+        items::reorder($videotimeline, $params['itemids'], $context);
         return ['success' => true];
     }
 

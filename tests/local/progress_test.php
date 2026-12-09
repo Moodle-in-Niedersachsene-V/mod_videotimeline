@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\local;
+namespace mod_videotimeline\local;
 
 /**
  * Tests for the measurement of watched parts per clip.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_videoplaylist\local\progress::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_videotimeline\local\progress::class)]
 final class progress_test extends \advanced_testcase {
     /**
      * Buckets count when a segment covers at least half of them; the share is rounded down.
@@ -45,8 +45,8 @@ final class progress_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $user = $generator->create_user();
-        $videoplaylist = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $item = $generator->get_plugin_generator('mod_videoplaylist')->create_item($videoplaylist, ['duration' => 100]);
+        $videotimeline = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $item = $generator->get_plugin_generator('mod_videotimeline')->create_item($videotimeline, ['duration' => 100]);
 
         // First report: at most FIRST_REPORT seconds count, even if the whole clip is claimed.
         $record = progress::record($item, (int) $user->id, [['start' => 0, 'end' => 100]], 100, 100, 1000);
@@ -66,16 +66,16 @@ final class progress_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $user = $generator->create_user();
-        $videoplaylist = $generator->create_module('videoplaylist', ['course' => $course->id]);
-        $this->assertFalse(progress::all_watched((int) $videoplaylist->id, (int) $user->id, 90));
+        $videotimeline = $generator->create_module('videotimeline', ['course' => $course->id]);
+        $this->assertFalse(progress::all_watched((int) $videotimeline->id, (int) $user->id, 90));
 
-        $plugingenerator = $generator->get_plugin_generator('mod_videoplaylist');
-        $first = $plugingenerator->create_item($videoplaylist, ['duration' => 20]);
-        $second = $plugingenerator->create_item($videoplaylist, ['duration' => 20]);
+        $plugingenerator = $generator->get_plugin_generator('mod_videotimeline');
+        $first = $plugingenerator->create_item($videotimeline, ['duration' => 20]);
+        $second = $plugingenerator->create_item($videotimeline, ['duration' => 20]);
         progress::record($first, (int) $user->id, [['start' => 0, 'end' => 20]], 20, 20, 1000);
-        $this->assertFalse(progress::all_watched((int) $videoplaylist->id, (int) $user->id, 90));
+        $this->assertFalse(progress::all_watched((int) $videotimeline->id, (int) $user->id, 90));
 
         progress::record($second, (int) $user->id, [['start' => 0, 'end' => 20]], 20, 20, 1000);
-        $this->assertTrue(progress::all_watched((int) $videoplaylist->id, (int) $user->id, 90));
+        $this->assertTrue(progress::all_watched((int) $videotimeline->id, (int) $user->id, 90));
     }
 }

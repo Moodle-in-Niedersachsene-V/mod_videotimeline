@@ -17,7 +17,7 @@
 /**
  * Plugin version and other meta-data are defined here.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @author      Moodle in Niedersachsen e. V.
@@ -25,10 +25,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version    = 2026112001;
+$plugin->version    = 2026120901;
 $plugin->requires   = 2025100600; // Moodle 5.1.
 $plugin->supported  = [501, 503];
-$plugin->component  = 'mod_videoplaylist';
+$plugin->component  = 'mod_videotimeline';
 $plugin->maturity   = MATURITY_BETA;
-$plugin->release    = '2026112001';
+$plugin->release    = '2026120901';
 $plugin->maintainer = 'Moodle in Niedersachsen e. V.';

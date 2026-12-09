@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace mod_videoplaylist\event;
+namespace mod_videotimeline\event;
 
 /**
- * A clip was added to a video playlist.
+ * A clip was added to a video timeline.
  *
- * The other data holds the id of the activity as videoplaylistid.
+ * The other data holds the id of the activity as videotimelineid.
  *
- * @package     mod_videoplaylist
+ * @package     mod_videotimeline
  * @copyright   2026 Moodle in Niedersachsen e. V.
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,7 +30,7 @@ class item_created extends \core\event\base {
      * Init method.
      */
     protected function init(): void {
-        $this->data['objecttable'] = 'videoplaylist_items';
+        $this->data['objecttable'] = 'videotimeline_items';
         $this->data['crud'] = 'c';
         $this->data['edulevel'] = self::LEVEL_TEACHING;
     }
@@ -41,7 +41,7 @@ class item_created extends \core\event\base {
      * @return string
      */
     public static function get_name(): string {
-        return get_string('eventitemcreated', 'mod_videoplaylist');
+        return get_string('eventitemcreated', 'mod_videotimeline');
     }
 
     /**
@@ -51,7 +51,7 @@ class item_created extends \core\event\base {
      */
     public function get_description(): string {
         return "The user with id '$this->userid' added a clip with id '$this->objectid' " .
-            "in the video playlist with course module id '$this->contextinstanceid'.";
+            "in the video timeline with course module id '$this->contextinstanceid'.";
     }
 
     /**
@@ -60,7 +60,7 @@ class item_created extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url(): \moodle_url {
-        return new \moodle_url('/mod/videoplaylist/edit.php', ['cmid' => $this->contextinstanceid]);
+        return new \moodle_url('/mod/videotimeline/edit.php', ['cmid' => $this->contextinstanceid]);
     }
 
     /**
@@ -68,8 +68,8 @@ class item_created extends \core\event\base {
      */
     protected function validate_data(): void {
         parent::validate_data();
-        if (!isset($this->other['videoplaylistid'])) {
-            throw new \coding_exception('The videoplaylistid must be set in other.');
+        if (!isset($this->other['videotimelineid'])) {
+            throw new \coding_exception('The videotimelineid must be set in other.');
         }
     }
 
@@ -79,7 +79,7 @@ class item_created extends \core\event\base {
      * @return array
      */
     public static function get_objectid_mapping(): array {
-        return ['db' => 'videoplaylist_items', 'restore' => 'videoplaylist_item'];
+        return ['db' => 'videotimeline_items', 'restore' => 'videotimeline_item'];
     }
 
     /**
@@ -88,6 +88,6 @@ class item_created extends \core\event\base {
      * @return array
      */
     public static function get_other_mapping(): array {
-        return ['videoplaylistid' => ['db' => 'videoplaylist', 'restore' => 'videoplaylist']];
+        return ['videotimelineid' => ['db' => 'videotimeline', 'restore' => 'videotimeline']];
     }
 }

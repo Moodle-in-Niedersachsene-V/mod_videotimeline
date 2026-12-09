@@ -17,18 +17,18 @@
  * One PeerTube clip in an embedded frame, controlled through PeerTube's embed API.
  *
  * PeerTube's own control bar stays visible, so learners operate the clip there. This module only
- * follows the playback (position, play, pause, end) and starts the clip when the playlist moves on.
+ * follows the playback (position, play, pause, end) and starts the clip when the timeline moves on.
  * The embed reports its status about twice a second; if the reports stop while the clip plays,
  * the position is asked for (older PeerTube versions).
  *
  * Events: timeupdate, play, pause, ended.
  *
- * @module     mod_videoplaylist/player
+ * @module     mod_videotimeline/player
  * @copyright  2026 Moodle in Niedersachsen e. V.
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import FrameChannel from 'mod_videoplaylist/channel';
+import FrameChannel from 'mod_videotimeline/channel';
 
 /** Maximum time to wait for the embed and its player (ms). */
 const LOAD_TIMEOUT = 30000;
@@ -91,7 +91,7 @@ export default class PeerTubePlayer {
      */
     load() {
         const frame = document.createElement('iframe');
-        frame.className = 'mod-videoplaylist-frame';
+        frame.className = 'mod-videotimeline-frame';
         // PeerTube only learns the Moodle site, never the address of the course page (it contains ids).
         frame.referrerPolicy = 'strict-origin';
         frame.src = this.clip.embedurl;
